@@ -1,70 +1,79 @@
 # Building and releasing Selli
 
-Selli releases are built locally, signed outside Gradle with the dedicated Selli release key and published as a single `selli.apk` asset on the GitHub Releases of `knightdave/selli`, where Obtainium picks them up. No CI workflow builds, signs or publishes releases, and no upstream secrets or workflows are used.
+GitHub Actions (`.github/workflows/ci.yml`) tests every change, and builds, signs and publishes every release. There is no local signing key and no manual release step besides pushing a tag.
 
-## Requirements
+## Branches
 
-- On a Nix host: `nix develop` in the repository root provides JDK 17, Android SDK platform 33 and build-tools 35.0.0 (with `aapt2`, `zipalign` and `apksigner`) from `flake.nix`.
-- Elsewhere: JDK 17, an Android SDK with platform 33 and build-tools 35.0.0, and `zipalign` and `apksigner` from build-tools on `PATH`.
+- `main`: Selli. Changes arrive through pull requests; the `check` status must pass before a merge.
+- `upstream-main`: Moshidon's `main` branch as it was when this repository was forked, kept for reference. Selli does not sync with Moshidon.
+- `selli/initial-obtainium`: the branch of the first Selli release, kept as history.
 
-The Gradle, AGP, SDK and library versions are the upstream ones; do not bump them as part of a release.
+Open pull requests against this repository only: `gh pr create --repo knightdave/selli --base main`.
+
+## Checks
+
+Every pull request, every push to `main` and every pushed tag runs the same jobs, with a read-only token and no secret:
+
+- `scripts`: Gradle wrapper validation, shellcheck, the tests of the release scripts (`scripts/test/`) and the public audit (`scripts/public-audit.sh`: no home or Nix store paths, private IP addresses, private keys or key files in the tree or in Selli's commit messages).
+- `build`: `assembleDebug` and `assembleRelease`, the APK identity check (`scripts/check-apk.sh`: package, OAuth scheme, no install permission or upstream update feed) and the signing guards against the debug key and a throwaway key.
+- `device`: `ThreadFragmentTest` on an API 33 emulator. `StoreScreenshotsGenerator` needs real accounts and is not run.
+- `check`: passes only when all of the above pass. It is the required status for `main` and the gate of the release job.
+
+The jobs run in parallel and are meant to finish within 10 minutes.
+
+## Versions
+
+- versionCode is `11001 + N`, where `N` is the run number of `ci.yml`. It stays above `11001`, the code of the first Selli release, and grows with every run. Never rename `ci.yml`: a renamed workflow starts counting again at 1.
+- A push to `main` publishes a pre-release: tag `pre-N`, versionName `<next patch>-pre.N`, where the next patch follows the highest `vX.Y.Z` tag reachable from the commit (`1.0.0-pre.N` before the first tag). Pre-releases are marked as such and never become the latest release, so Obtainium ignores them unless "Include prereleases" is turned on.
+- A pushed tag `vX.Y.Z` (no leading zeros) on a commit of `main` publishes a normal release with versionName `X.Y.Z`, marked as the latest release. This is what Obtainium installs.
+
+## Make a release
+
+Pick a commit of `main` whose push run passed, then tag and push it:
+
+```
+git fetch origin main
+git tag -a v1.0.0 -m "Selli 1.0.0" <commit>
+git push origin v1.0.0
+```
+
+The tag needs no signature. Push one release tag at a time and wait for its release job. A pushed release tag is never moved or deleted; a broken release is fixed by the next version.
+
+## How a release is built
+
+The release job runs only for pushes to `main` and `v*` tags of `knightdave/selli`, and only after `check` passed on the same commit:
+
+1. `scripts/check-release-ref.sh` accepts `main`, or a `vX.Y.Z` tag that points at the run's commit, which must be in the history of `origin/main`. Anything else stops the job before any secret is used.
+2. `scripts/version.sh` sets the channel, tag, versionName and versionCode.
+3. Gradle builds the unsigned release APK with that version (`-Pselli.versionCode`, `-Pselli.versionName`).
+4. The `Sign APK` step is the only step that receives the signing secrets `SELLI_KEYSTORE_BASE64`, `SELLI_KEYSTORE_PASSWORD` and `SELLI_KEY_ALIAS`. It writes the keystore and the password under `umask 077` into a private directory of the runner, runs `scripts/sign-apk.sh` (zipalign, apksigner with the password as a file reference, v1 to v3 signatures) and removes both files when the step ends; a later `if: always()` step removes anything left.
+5. `scripts/check-apk.sh` checks package and version of the signed APK, and `scripts/check-signing-cert.sh` requires exactly one signer with the certificate pinned in `release/signing-cert.sha256`.
+6. `scripts/publish-release.py` publishes `selli.apk` (see below).
 
 ## Signing key
 
-- Every release must be signed with the same key: PKCS12 keystore `selli-release.p12`, alias `selli-release`, RSA 4096, valid until 2054-04-23.
-- Certificate SHA-256: `52a509a204ba4fb33821661a74336cee8ad71759085ecc89ce106b7dd3785cba`. `tools/sign-selli-apk.sh` pins this value and refuses to produce an APK signed by any other certificate.
-- The keystore and its password file `keystore.pass` live in a private directory outside this repository and outside any worktree. They are never committed, printed, logged or attached to a release. Never generate a replacement key or overwrite the existing one: Android and Obtainium refuse to upgrade an installed Selli signed by a different key.
-- A copy is stored as GitHub Actions secrets of `knightdave/selli`: `SELLI_KEYSTORE_BASE64` (the base64-encoded `selli-release.p12`), `SELLI_KEYSTORE_PASSWORD` (keystore and key password) and `SELLI_KEY_ALIAS`. GitHub secrets are write-only: they cannot be read back through the web UI or API, only used by a workflow run. No workflow uses them yet, and Actions is disabled on the fork.
+- The key never changes: PKCS12, alias `selli-release`, RSA 4096, valid until 2054-04-23, certificate SHA-256 `52a509a204ba4fb33821661a74336cee8ad71759085ecc89ce106b7dd3785cba` (`release/signing-cert.sha256`). Android and Obtainium refuse to upgrade an installed Selli signed by another key.
+- The key lives in the three repository secrets above. GitHub secrets are write-only: they can be replaced, not read back, and only a workflow run can use them.
+- A certificate mismatch stops the release. It is a question for the owner, never a reason to change the pin.
 
-## Version numbers
+## Publication
 
-Both values live in `mastodon/build.gradle`:
+`scripts/publish-release.py` makes the release as a draft with the APK, checks the uploaded asset against the local file (name `selli.apk`, size and SHA-256) and only then publishes it, so a published Selli release always carries its complete APK. Its notes carry a `versionCode: N` line, the APK SHA-256 and the certificate fingerprint.
 
-- `versionName` is `<upstream version>+fork.<upstream fork number>.selli.<N>`, for example `2.3.0+fork.110.selli.1`. `N` starts at 1 for each upstream base and goes up by one for every Selli release on that base.
-- `versionCode` is `<upstream fork number> * 100 + N`, for example `11001` for `2.3.0+fork.110.selli.1` and `11002` for the next release. Moving to a newer upstream base (say fork 111) starts again at `11101`, which stays above every code of the previous base. The code must go up with every release; Android refuses to install a lower one over a higher one.
-- The release tag is exactly the `versionName`, without a `v` prefix, so Obtainium's version detection matches the installed app.
+- A rerun of a run that already published verifies that release and changes nothing. A published release whose asset differs from the run's APK is left as it is and fails the run.
+- A draft of the same tag, left by an interrupted attempt, is deleted and made again. Drafts are never public.
+- A main run is skipped when a newer `pre-N` release is already published, so an older build never follows a newer one.
+- A `pre-N` tag without a release, or two releases with one tag, stop the run for inspection by hand.
 
-## Release steps
+## Local builds
 
-1. Bump `versionName` and `versionCode`, commit (signed) and push the branch to `origin`.
-2. Build from the committed tree:
+`nix develop` provides JDK 17, SDK platform 33 and build-tools 35.0.0 (see `flake.nix`). Local builds get the placeholder version `0.0.0-local` (versionCode 1) and the release APK stays unsigned:
 
-   ```
-   nix develop -c ./gradlew --no-daemon assembleRelease
-   ```
-
-   This writes `mastodon/build/outputs/apk/release/selli-release-unsigned.apk`.
-3. Sign it with the Selli key:
-
-   ```
-   SELLI_SIGNING_DIR=/path/to/private/selli-signing nix develop -c tools/sign-selli-apk.sh
-   ```
-
-   This zipaligns, signs (v1, v2 and v3 schemes), verifies the certificate against the pinned fingerprint and writes `mastodon/build/outputs/apk/release/selli.apk`. The password is handed to `apksigner` as `file:` reference only.
-4. Check the result:
-
-   ```
-   nix develop -c bash -c '$SELLI_BUILD_TOOLS/aapt2 dump badging mastodon/build/outputs/apk/release/selli.apk | head -1'
-   nix develop -c bash -c '$SELLI_BUILD_TOOLS/apksigner verify --verbose --print-certs mastodon/build/outputs/apk/release/selli.apk'
-   ```
-
-   Expect `package: name='pl.rycerz.selli'` with the new `versionCode` and `versionName`, and `Signer #1 certificate SHA-256 digest` equal to the fingerprint above.
-5. Create a signed annotated tag named after the `versionName` on the built commit and push it to `origin` (never to `upstream`):
-
-   ```
-   git tag -s 2.3.0+fork.110.selli.N -m "Selli 2.3.0+fork.110.selli.N"
-   git push origin 2.3.0+fork.110.selli.N
-   ```
-6. Publish a stable release (not a draft, not a prerelease) with exactly one asset named `selli.apk`:
-
-   ```
-   gh release create 2.3.0+fork.110.selli.N mastodon/build/outputs/apk/release/selli.apk \
-     --repo knightdave/selli --verify-tag --latest \
-     --title "Selli 2.3.0+fork.110.selli.N" --notes-file <notes>
-   ```
-
-   Put the APK SHA-256 and the certificate fingerprint in the notes.
-7. Download the asset anonymously from `https://github.com/knightdave/selli/releases/download/<tag>/selli.apk` (the `+` in the tag is encoded as `%2B`), compare its SHA-256 with the local file and run `apksigner verify --print-certs` on the downloaded copy.
+```
+nix develop -c ./gradlew assembleDebug assembleRelease
+nix develop -c bash scripts/test/release-scripts-test.sh
+nix develop -c python3 scripts/test/publish-release-test.py
+```
 
 ## Launcher icon
 

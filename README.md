@@ -15,9 +15,11 @@ Selli is distributed only as `selli.apk` on the [GitHub Releases](https://github
 3. Obtainium picks the `selli.apk` asset of the latest release. Install it and confirm the Android installer prompt.
 4. Updates arrive through Obtainium. Selli has no built-in updater and never downloads APKs on its own.
 
+Every push to `main` also publishes a pre-release (`vX.Y.Z-pre.N`). Obtainium ignores those unless you turn on "Include prereleases" for Selli.
+
 Selli is not published in Google Play, F-Droid, IzzyOnDroid or any other store.
 
-Every release is signed with the same Selli key. Its certificate SHA-256 fingerprint is:
+Every release is built and signed by GitHub Actions with the same Selli key. Its certificate SHA-256 fingerprint is:
 
 ```
 52:A5:09:A2:04:BA:4F:B3:38:21:66:1A:74:33:6C:EE:8A:D7:17:59:08:5E:CC:89:CE:10:6B:7D:D3:78:5C:BA
@@ -35,7 +37,7 @@ For the features of the app itself, see the [Moshidon README](https://github.com
 
 ## Building and releasing
 
-See [RELEASING.md](RELEASING.md) for building, signing with the Selli key, version numbering and publishing a release.
+See [RELEASING.md](RELEASING.md) for the CI checks, version numbering, how a release is built, signed and published, and local builds.
 
 ## Credits
 

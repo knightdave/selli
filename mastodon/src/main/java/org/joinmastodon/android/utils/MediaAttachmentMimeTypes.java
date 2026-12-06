@@ -61,6 +61,7 @@ public final class MediaAttachmentMimeTypes{
 		if(isBlank(mimeType))
 			return false;
 		List<String> declared=getDeclaredMimeTypes(instance);
+		// Exact and case-sensitive, as before this class: only the generic placeholder is recognized loosely.
 		return declared==null || declared.contains(mimeType);
 	}
 

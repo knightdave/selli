@@ -6,6 +6,7 @@ import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.*;
+import static org.junit.Assume.assumeTrue;
 
 import android.app.Activity;
 import android.app.Fragment;
@@ -79,6 +80,8 @@ public class ComposeMediaMimeTypesTest{
 
 	@Before
 	public void setUp() throws IOException{
+		// Left behind if an earlier run was killed mid-test.
+		removeTestAccount();
 		assertTrue("the test needs a device without logged-in accounts", AccountSessionManager.getInstance().getLoggedInAccounts().isEmpty());
 		jpeg=createFile("photo.jpg", Bitmap.CompressFormat.JPEG);
 		png=createFile("image.png", Bitmap.CompressFormat.PNG);
@@ -95,8 +98,7 @@ public class ComposeMediaMimeTypesTest{
 			instrumentation.removeMonitor(pickerMonitor);
 		if(scenario!=null)
 			scenario.close();
-		if(AccountSessionManager.getInstance().tryGetAccount(ACCOUNT_ID)!=null)
-			AccountSessionManager.getInstance().removeAccount(ACCOUNT_ID);
+		removeTestAccount();
 		for(File f:files)
 			f.delete();
 	}
@@ -155,12 +157,13 @@ public class ComposeMediaMimeTypesTest{
 		ComposeFragment compose=share(GENERIC, null, null);
 		Intent picker=pick(compose, R.string.sk_attach_file, Intent.ACTION_GET_CONTENT, resultWith(jpeg));
 		assertArrayEquals(DEFAULT_PICKER_TYPES, picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
-		assertEquals(1, attachmentCount(compose));
+		awaitAttachmentCount(compose, 1);
 		awaitUploadFailed(compose, 0);
 	}
 
 	@Test
 	public void genericDeclarationPhotoPickerAttachesJpegAndPng(){
+		assumeTrue("the attach menu offers the photo picker only where the system has one", UiUtils.isPhotoPickerAvailable());
 		ComposeFragment compose=share(GENERIC, null, null);
 		Intent result=new Intent();
 		ClipData clip=ClipData.newRawUri(null, jpeg);
@@ -168,7 +171,7 @@ public class ComposeMediaMimeTypesTest{
 		result.setClipData(clip);
 		Intent picker=pick(compose, R.string.add_media, MediaStore.ACTION_PICK_IMAGES, result);
 		assertNull(picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
-		assertEquals(2, attachmentCount(compose));
+		awaitAttachmentCount(compose, 2);
 	}
 
 	@Test
@@ -184,7 +187,7 @@ public class ComposeMediaMimeTypesTest{
 		ComposeFragment compose=share("[]", null, null);
 		Intent picker=pick(compose, R.string.sk_attach_file, Intent.ACTION_GET_CONTENT, resultWith(png));
 		assertArrayEquals(DEFAULT_PICKER_TYPES, picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
-		assertEquals(1, attachmentCount(compose));
+		awaitAttachmentCount(compose, 1);
 	}
 
 	// Keyboards, paste, drag and drop and the camera
@@ -284,6 +287,8 @@ public class ComposeMediaMimeTypesTest{
 		instrumentation.addMonitor(pickerMonitor);
 		onView(withId(R.id.btn_media)).perform(click());
 		onView(withText(menuItem)).inRoot(isPlatformPopup()).perform(click());
+		// An intercepted start queues the result on the main thread before the click returns, so once the main thread
+		// is idle the composer has accepted or refused the file.
 		instrumentation.waitForIdleSync();
 		assertNotNull("the picker was not opened", started.get());
 		return started.get();
@@ -305,6 +310,10 @@ public class ComposeMediaMimeTypesTest{
 		return onMain(()->((ViewGroup) compose.getView().findViewById(R.id.attachments)).getChildCount());
 	}
 
+	private void awaitAttachmentCount(ComposeFragment compose, int expected){
+		await(expected+" attachments", ()->attachmentCount(compose)==expected ? Boolean.TRUE : null);
+	}
+
 	/** Waits for the attachment to go through local checks to the server and fail there, as the domain does not exist. */
 	private void awaitUploadFailed(ComposeFragment compose, int index){
 		String failed=context.getString(R.string.upload_failed);
@@ -318,7 +327,14 @@ public class ComposeMediaMimeTypesTest{
 	private void closeScenario(){
 		scenario.close();
 		scenario=null;
-		AccountSessionManager.getInstance().removeAccount(ACCOUNT_ID);
+		removeTestAccount();
+	}
+
+	private void removeTestAccount(){
+		instrumentation.runOnMainSync(()->{
+			if(AccountSessionManager.getInstance().tryGetAccount(ACCOUNT_ID)!=null)
+				AccountSessionManager.getInstance().removeAccount(ACCOUNT_ID);
+		});
 	}
 
 	private Uri createFile(String name, Bitmap.CompressFormat format) throws IOException{

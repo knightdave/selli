@@ -10,12 +10,16 @@
 # name is the patch after the highest vX.Y.Z tag reachable from HEAD; with no such tag
 # it is 3.0.0. Selli's own numbers start above 2.3.0 because Obtainium orders releases
 # by the X.Y.Z in their tags, and the first release is tagged 2.3.0+fork.110.selli.1.
+# Only Selli's tags count: tags on Moshidon's history (up to the commit Selli started
+# from) are ignored, among them Mastodon's and Moshidon's own vX.Y.Z tags.
 # Needs the full history and the tags (checkout with fetch-depth: 0).
 # Prints nothing on stdout when it fails.
 set -eu
 LC_ALL=C
 export LC_ALL
 die() { echo "::error::No release version: $*" >&2; exit 1; }
+# The upstream commit Selli started from; tests may name another one.
+base=${SELLI_UPSTREAM_BASE:-b6a4211af93e3ae0b5b4baca6acce30cec601f5c}
 
 [ $# -eq 2 ] || die "usage: version.sh <ref> <run number>"
 ref=$1 run=$2
@@ -34,7 +38,8 @@ case $ref in
     refs/heads/main)
         [ "$(git rev-parse --is-shallow-repository)" = false ] ||
             die "the checkout is shallow; the tags need the full history (fetch-depth: 0)"
-        tags=$(git for-each-ref --merged=HEAD --format='%(refname:lstrip=2)' 'refs/tags/v*') ||
+        git rev-parse -q --verify "$base^{commit}" >/dev/null || die "the Moshidon base $base is not here"
+        tags=$(git for-each-ref --merged=HEAD --no-merged="$base" --format='%(refname:lstrip=2)' 'refs/tags/v*') ||
             die "could not list the tags reachable from HEAD"
         highest=$(printf '%s\n' "$tags" |
             sed -nE 's/^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/\1.\2.\3/p' |

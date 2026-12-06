@@ -27,12 +27,16 @@ repo=$tmp/repo
 git init -q -b main "$repo"
 cd "$repo"
 commit() { echo "$1" > file; git add file; git commit -q -m "$1"; git rev-parse HEAD; }
+# c0 stands for the Moshidon commit Selli started from; its v tags are upstream's.
+c0=$(commit base)
+export SELLI_UPSTREAM_BASE=$c0
+git tag v9.9.9 "$c0"
 c1=$(commit one)
 c2=$(commit two)
 git update-ref refs/remotes/origin/main "$c2"
 
 # version.sh
-expect_out "main without v tags is 3.0.0-pre.N" \
+expect_out "main without Selli v tags is 3.0.0-pre.N (upstream v tags ignored)" \
     "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=v3.0.0-pre.7\nSELLI_VERSION_NAME=3.0.0-pre.7\nSELLI_VERSION_CODE=11008')" \
     "$here/version.sh" refs/heads/main 7
 git tag v1.2.3 "$c1"
@@ -72,6 +76,7 @@ expect_fail "a non-release tag name is refused" 'Release ref refused' "$here/che
 expect_fail "a pre-release tag is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v7.0.0-pre.3 "$c1"
 expect_fail "a missing tag is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v3.0.0 "$c2"
 expect_fail "another branch is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/heads/side "$c3"
+expect_fail "an upstream tag on Moshidon's history is refused" "on Moshidon's history" "$here/check-release-ref.sh" refs/tags/v9.9.9 "$c0"
 
 # public-audit.sh: the Moshidon base must exist, so the audit runs in a copy of this repository.
 audit=$tmp/audit

@@ -15,7 +15,6 @@
     <string name="sk_confirm_pin_post">คุณต้องการปักหมุดโพสต์นี้ไปยังโปรไฟล์ของคุณหรือไม่\?</string>
     <string name="sk_clear_recent_languages">ล้างภาษาที่ใช้ล่าสุด</string>
     <string name="sk_welcome_title">ยินดีต้อนรับ!</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_visibility_unlisted">ไม่อยู่ในรายการ</string>
     <string name="sk_settings_show_replies">แสดงการตอบกลับ</string>
     <string name="sk_translate_show_original">แสดงต้นฉบับ</string>
@@ -30,7 +29,6 @@
     <string name="sk_settings_rules">กฎ</string>
     <string name="sk_settings_profile">ตั้งค่าโปรไฟล์</string>
     <string name="sk_settings_about">เกี่ยวกับแอป</string>
-    <string name="sk_settings_donate">บริจาค</string>
     <string name="sk_color_palette_material3">ระบบ</string>
     <string name="sk_color_palette_pink">ชมพู</string>
     <string name="sk_color_palette_purple">ม่วง</string>
@@ -53,7 +51,6 @@
     <string name="sk_settings_continues_playback">ซ้อนทับเสียง</string>
     <string name="sk_settings_continues_playback_summary">อนุญาตให้สื่อที่กำลังเล่นอยู่แล้วเล่นต่อไปได้ โดยซ้อนทับการเล่นใหม่</string>
     <string name="sk_settings_load_new_posts">โหลดโพสต์ใหม่อัตโนมัติ</string>
-    <string name="sk_settings_app_version">Megalodon รุ่น %1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">ทำเครื่องหมายสื่อว่าละเอียดอ่อน</string>
     <string name="sk_user_post_notifications_off">ปิดการแจ้งเตือนโพสต์สำหรับ %s แล้ว</string>
     <string name="sk_federated_timeline">ที่ติดต่อกับภายนอก</string>
@@ -70,9 +67,7 @@
     <string name="sk_notification_type_status">โพสต์</string>
     <string name="sk_user_post_notifications_on">เปิดการแจ้งเตือนโพสต์สำหรับ %s แล้ว</string>
     <string name="sk_notification_type_posts">การแจ้งเตือนโพสต์</string>
-    <string name="sk_update_available">Megalodon รุ่น %s พร้อมให้ดาวน์โหลดแล้ว</string>
     <string name="sk_settings_tabs_disable_swipe">ปิดใช้การปัดระหว่างแท็บ</string>
-    <string name="sk_update_ready">Megalodon รุ่น %s ดาวน์โหลดเสร็จและพร้อมให้ติดตั้งแล้ว</string>
     <string name="sk_clear_all_notifications">ล้างการแจ้งเตือนทั้งหมด</string>
     <string name="sk_settings_translation_availability_note_available">%s รองรับการแปล!</string>
     <string name="sk_settings_translation_availability_note_unavailable">ดูเหมือนว่า %s ไม่รองรับการแปล</string>

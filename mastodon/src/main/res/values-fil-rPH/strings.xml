@@ -143,11 +143,9 @@
 	<string name="settings_gif">Maglaro ng mga animated na avatar at emoji</string>
 	<string name="settings_custom_tabs">Gumamit ng in-app browser</string>
 	<string name="settings_notifications">Mga abiso</string>
-	<string name="settings_contribute">Mag-ambag sa Mastodon</string>
 	<string name="settings_tos">Mga tuntunin ng serbisyo</string>
 	<string name="settings_privacy_policy">Patakaran sa Pagkapribado</string>
 	<string name="settings_clear_cache">I-Clear ang cache ng media</string>
-	<string name="settings_app_version">Mastodon para sa Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Na-clear ang cache ng Media</string>
 	<string name="more_options">Higit pang mga pagpipilian</string>
 	<string name="new_post">Bagong post</string>

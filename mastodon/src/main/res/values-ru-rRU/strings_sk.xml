@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Закрепленные</string>
     <string name="sk_delete_and_redraft">Удалить и исправить</string>
     <string name="sk_confirm_delete_and_redraft_title">Удалить и исправить пост</string>
@@ -14,7 +13,6 @@
     <string name="sk_image_description">Описание изображения</string>
     <string name="sk_visibility_unlisted">Скрытый</string>
     <string name="sk_mark_media_as_sensitive">Отметить медиафайл как деликатный</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_notification_type_status">Посты</string>
     <string name="sk_notification_type_posts">Уведомдения о</string>
     <string name="sk_settings_color_palette">Цветовая схема</string>
@@ -31,8 +29,6 @@
     <string name="sk_settings_load_new_posts">Автоматически загружать новые посты</string>
     <string name="sk_settings_show_replies">Показать ответы</string>
     <string name="sk_federated_timeline">Федерация</string>
-    <string name="sk_update_available">Megalodon %s готов к скачиванию.</string>
-    <string name="sk_update_ready">Megalodon %s скачан и готов к установке новой версии.</string>
     <string name="sk_check_for_update">Проверить обновления</string>
     <string name="sk_follow_requests">Запросы на подписку</string>
     <string name="sk_lists_with_user">Списки с %s</string>
@@ -44,7 +40,6 @@
     <string name="sk_accept_follow_request">Принять запрос на подписку</string>
     <string name="sk_reject_follow_request">Отклонить заявку на подписку</string>
     <string name="sk_settings_always_reveal_content_warnings">Всегда раскрывать предупреждения о непристойном контенте</string>
-    <string name="sk_settings_contribute">Внести свой код в Megalodon</string>
     <string name="sk_settings_show_federated_timeline">Показывать федеративную временную шкалу</string>
     <string name="sk_color_palette_green">Зелёный</string>
     <string name="sk_color_palette_blue">Синий</string>
@@ -52,7 +47,6 @@
     <string name="sk_post_language">Язык: %s</string>
     <string name="sk_clear_recent_languages">Очистить недавно использованные языки</string>
     <string name="sk_confirm_clear_recent_languages">Вы точно хотите очистить недавно использованные языки\?</string>
-    <string name="sk_welcome_text">Акула приветствует вас! Чтобы начать, пожалуйста, введите домен своего домашнего сервера (инстанса) ниже.</string>
     <string name="sk_user_post_notifications_on">Включены уведомления о постах для %s</string>
     <string name="sk_user_post_notifications_off">Выключены уведомления о постах для %s</string>
     <string name="sk_color_palette_material3">Система</string>
@@ -67,7 +61,6 @@
     <string name="sk_settings_auth">Настройки безопасности</string>
     <string name="sk_settings_rules">Правила инстанса</string>
     <string name="sk_settings_about">О приложении</string>
-    <string name="sk_settings_donate">Задонатить</string>
     <string name="sk_delete_notification">Удаление уведомления</string>
     <string name="sk_delete_notification_confirm_action">Удалить уведомление</string>
     <string name="sk_delete_notification_confirm">Вы точно хотите удалить это уведомление\?</string>

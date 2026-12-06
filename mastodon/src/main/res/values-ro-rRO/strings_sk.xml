@@ -16,7 +16,6 @@
     <string name="sk_clear_recent_languages">Ștergeți limbile folosite recent</string>
     <string name="sk_pinned_timeline">Atașate acasă</string>
     <string name="sk_timeline_icon">Iconiță</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Fixate</string>
     <string name="sk_delete_and_redraft">Șterge și editează</string>
     <string name="sk_confirm_delete_and_redraft_title">Șterge și editează postarea</string>
@@ -25,7 +24,6 @@
     <string name="sk_pinning">Atașare postare…</string>
     <string name="sk_confirm_pin_post">Dorești să atașezi această postare la profilul tău\?</string>
     <string name="sk_pin_post">Atașează la profil</string>
-    <string name="sk_welcome_text">Rechinul vă salută! Pentru a începe, vă rugăm să introduceți numele de domeniu al instanței dumneavoastră.</string>
     <string name="sk_example_domain">exemplu.social</string>
     <string name="sk_welcome_title">Bine ați venit!</string>
     <string name="sk_confirm_unpin_post">Sunteți sigur că doriți să detașați această postare\?</string>
@@ -40,8 +38,6 @@
     <string name="sk_federated_timeline">Federație</string>
     <string name="sk_check_for_update">Verifică pentru actualizări</string>
     <string name="sk_no_update_available">Nu există nicio actualizare disponibilă</string>
-    <string name="sk_update_ready">Megalodon %s este descărcat și preparat pentru a fi instalat.</string>
-    <string name="sk_update_available">Megalodon %s este gata pentru a fi descărcat.</string>
     <string name="sk_federated_timeline_info_banner">Acestea sunt cele mai recente postări de către oamenii din federația ta.</string>
     <string name="sk_reject_follow_request">Respingeți cererea de urmărire</string>
     <string name="sk_settings_auto_reveal_equal_spoilers">Dezvăluiți automat AC egale în răspunsuri</string>
@@ -67,7 +63,6 @@
     <string name="sk_tabs_disable_swipe">Dezactivați trecerea între file</string>
     <string name="sk_settings_rules">Reguli</string>
     <string name="sk_settings_about">Despre aplicație</string>
-    <string name="sk_settings_donate">Donați</string>
     <string name="sk_settings_color_palette">Paletă de culori</string>
     <string name="sk_delete_notification">Șterge notificarea</string>
     <string name="sk_delete_notification_confirm_action">Șterge notificarea</string>
@@ -217,7 +212,6 @@
     <string name="sk_settings_reply_visibility_following">Răspunsuri către urmăriți</string>
     <string name="sk_settings_load_new_posts">Încarcă automat postări noi</string>
     <string name="sk_settings_show_interaction_counts">Afișează numărul de interacțiuni</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_settings_show_federated_timeline">Afișați cronologia federată</string>
     <string name="sk_notification_type_status">Postări</string>
     <string name="sk_notify_posts">Notificări postări</string>
@@ -236,7 +230,6 @@
     <string name="sk_accept_follow_request">Acceptați cererea de urmărire</string>
     <string name="sk_settings_always_reveal_content_warnings">Dezvăluie mereu avertismentele de conținut</string>
     <string name="sk_disable_marquee">Dezactivați textul de defilare în bare de titlu</string>
-    <string name="sk_settings_contribute">Contribuiți la Megalodon</string>
     <string name="sk_color_palette_pink">Roz</string>
     <string name="sk_color_palette_purple">Mov</string>
     <string name="sk_color_palette_green">Verde</string>

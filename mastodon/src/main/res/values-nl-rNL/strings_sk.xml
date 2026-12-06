@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Vastgemaakt</string>
     <string name="sk_delete_and_redraft">Verwijderen en herschrijven</string>
     <string name="sk_confirm_delete_and_redraft_title">Bericht verwijderen en herschrijven</string>
@@ -20,14 +19,11 @@
     <string name="sk_settings_show_boosts">Boosts weergeven</string>
     <string name="sk_settings_load_new_posts">Automatisch nieuwe berichten laden</string>
     <string name="sk_settings_show_interaction_counts">Aantal interacties weergeven</string>
-    <string name="sk_settings_app_version">Moshidon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Markeer media als gevoelig</string>
     <string name="sk_user_post_notifications_on">Berichtmeldingen aangezet voor %s</string>
     <string name="sk_user_post_notifications_off">Berichtmeldingen uitgezet voor %s</string>
     <string name="sk_federated_timeline">Globaal</string>
     <string name="sk_federated_timeline_info_banner">Dit zijn de meest recente berichten van mensen in het voor jou zichtbare deel van de fediverse.</string>
-    <string name="sk_update_available">Moshidon %s is klaar om te downloaden.</string>
-    <string name="sk_update_ready">Moshidon %s is gedownload en klaar om te installeren.</string>
     <string name="sk_check_for_update">Op update controleren</string>
     <string name="sk_no_update_available">Geen update beschikbaar</string>
     <string name="sk_list_timelines">Lijsten</string>
@@ -36,7 +32,6 @@
     <string name="sk_lists_with_user">Lijsten met %s</string>
     <string name="sk_settings_always_reveal_content_warnings">Onthul altijd inhoudswaarschuwingen</string>
     <string name="sk_settings_enable_marquee">Schakel scrollende tekst in titelbalken uit</string>
-    <string name="sk_settings_contribute">Bijdragen aan Megalodon</string>
     <string name="sk_settings_show_federated_timeline">Globale tijdlijn bekijken</string>
     <string name="sk_notification_type_status">Berichten</string>
     <string name="sk_notification_type_posts">Een bericht publiceert</string>
@@ -46,7 +41,6 @@
     <string name="sk_timeline_federated">Globaal</string>
     <string name="sk_translate_post">Vertalen</string>
     <string name="sk_clear_recent_languages">Wis recent gebruikte talen</string>
-    <string name="sk_welcome_text">De haai groet je! Graag je servernaam (instance) hieronder invullen om te beginnen.</string>
     <string name="sk_welcome_title">Welkom!</string>
     <string name="sk_translated_using">Vertaald met %s</string>
     <string name="sk_post_language">Taal: %s</string>
@@ -64,7 +58,6 @@
     <string name="sk_settings_auth">Beveiliging instellen</string>
     <string name="sk_settings_rules">Regels</string>
     <string name="sk_settings_about">Over de app</string>
-    <string name="sk_settings_donate">Doneer</string>
     <string name="sk_settings_color_palette">Kleurenpalet</string>
     <string name="sk_color_palette_material3">Systeem</string>
     <string name="sk_color_palette_pink">Roze</string>

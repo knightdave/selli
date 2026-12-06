@@ -36,9 +36,7 @@
     <string name="sk_translate_show_original">オリジナルを表示</string>
     <string name="sk_clear_recent_languages">最近使用した言語を消去</string>
     <string name="sk_settings_show_boosts">ブーストを表示</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_welcome_title">ようこそ！</string>
-    <string name="sk_welcome_text">サメはあなたに敬意を表します！ まずは、あなたの所属するインスタンスのドメイン名を以下に入力してください。</string>
     <string name="sk_follow_requests">フォローリクエスト</string>
     <string name="sk_settings_show_federated_timeline">連合タイムラインを表示</string>
     <string name="sk_bookmark_as">他のアカウントでブックマークを追加</string>
@@ -52,7 +50,6 @@
     <string name="sk_settings_auth">セキュリティ設定</string>
     <string name="sk_settings_rules">ルール</string>
     <string name="sk_settings_about">アプリについて</string>
-    <string name="sk_settings_donate">寄付</string>
     <string name="sk_settings_posting">投稿設定</string>
     <string name="sk_color_palette_material3">システム</string>
     <string name="sk_color_palette_pink">ピンク</string>
@@ -127,12 +124,9 @@
     </plurals>
     <string name="sk_settings_load_new_posts">新しい投稿を自動で読み込む</string>
     <string name="sk_settings_show_interaction_counts">インタラクション数を表示</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">メディアを閲覧注意としてマーク</string>
     <string name="sk_user_post_notifications_off">%s からの投稿通知をオフにしました</string>
     <string name="sk_federated_timeline">連合</string>
-    <string name="sk_update_available">Megalodon %s をダウンロードできます。</string>
-    <string name="sk_update_ready">Megalodon %s がダウンロードされ、インストールできます。</string>
     <string name="sk_check_for_update">アップデートを確認</string>
     <string name="sk_no_update_available">アップデートはありません</string>
     <string name="sk_accept_follow_request">フォローリクエストを承認</string>
@@ -220,7 +214,6 @@
     <string name="sk_tab_profile">プロフィール</string>
     <string name="sk_tab_notifications">通知</string>
     <string name="sk_bubble_timeline_info_banner">これらはあなたが所属するインスタンスの管理者によってキュレーションされたネットワークからの最新の投稿です。</string>
-    <string name="sk_settings_contribute">Megalodon に貢献する</string>
     <string name="sk_settings_uniform_icon_for_notifications">すべての通知でアイコンを統一</string>
     <string name="sk_forward_report_to">%s に転送</string>
     <string name="sk_unsent_posts">未送信の投稿</string>

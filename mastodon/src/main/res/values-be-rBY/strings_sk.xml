@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_delete_and_redraft">Выдаліць і паправіць</string>
     <string name="sk_confirm_delete_and_redraft_title">Выдаліць і паправіць допіс</string>
     <string name="sk_pin_post">Замацаваць у профілі</string>

@@ -191,11 +191,9 @@
 	<string name="settings_gif">Toista animoidut käyttäjäkuvat ja emojit</string>
 	<string name="settings_custom_tabs">Käytä sovelluksen sisäistä selainta</string>
 	<string name="settings_notifications">Ilmoitukset</string>
-	<string name="settings_contribute">Osallistu Mastodoniin</string>
 	<string name="settings_tos">Käyttöehdot</string>
 	<string name="settings_privacy_policy">Tietosuojakäytäntö</string>
 	<string name="settings_clear_cache">Tyhjennä median välimuisti</string>
-	<string name="settings_app_version">Mastodon Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Median välimuisti tyhjennetty</string>
 	<string name="confirm_log_out">Kirjaudu ulos %s?</string>
 	<string name="sensitive_content_explain">Kirjoittaja merkitsi tämän median arkaluontoiseksi.</string>
@@ -304,7 +302,7 @@
 	<string name="download_update">Lataa (%s)</string>
 	<string name="install_update">Asenna</string>
 	<string name="privacy_policy_title">Yksityisyytesi</string>
-	<string name="privacy_policy_subtitle">Vaikka Mastodon-sovellus ei kerää mitään tietoja, palvelimella, jonka olet rekisteröitynyt, voi olla eri käytäntö.\n\nJos olet eri mieltä käytännöstä %s, voit palata ja valita eri palvelin.</string>
+	<string name="privacy_policy_subtitle">Vaikka Selli-sovellus ei kerää mitään tietoja, palvelimella, jonka olet rekisteröitynyt, voi olla eri käytäntö.\n\nJos olet eri mieltä käytännöstä %s, voit palata ja valita eri palvelin.</string>
 	<string name="i_agree">Hyväksyn</string>
 	<string name="empty_list">Luettelo on tyhjä</string>
 	<string name="instance_signup_closed">Tämä palvelin ei hyväksy uusia rekisteröintejä.</string>
@@ -337,7 +335,6 @@
 	<string name="popular_on_mastodon">Suosittua Mastodonissa</string>
 	<string name="follow_all">Seuraa kaikkia</string>
 	<string name="server_rules_disagree">Eri mieltä</string>
-	<string name="privacy_policy_explanation">TL;DR: Emme kerää tai käsittele mitään.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Eri mieltä tästä %s</string>
 	<string name="profile_bio">Kuvaus</string>

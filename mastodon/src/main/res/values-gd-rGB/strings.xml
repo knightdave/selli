@@ -217,11 +217,9 @@
 	<string name="settings_gif">Cluich beothachadh nan avataran ’s nan emoji</string>
 	<string name="settings_custom_tabs">Cleachd am brabhsair am broinn na h-aplacaid</string>
 	<string name="settings_notifications">Brathan</string>
-	<string name="settings_contribute">Cuidich le leasachadh Mastodon</string>
 	<string name="settings_tos">Teirmichean na seirbheise</string>
 	<string name="settings_privacy_policy">Poileasaidh prìobhaideachd</string>
 	<string name="settings_clear_cache">Falamhaich tasgadan nam meadhanan</string>
-	<string name="settings_app_version">Mastodon airson Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Chaidh tasgadan nam meadhanan fhalamhachadh</string>
 	<string name="confirm_log_out">A bheil thu airson clàradh a-mach à %s?</string>
 	<string name="sensitive_content_explain">Chuir an t-ùghdar comharra ris a’ mheadhan seo gu bheil e frionasach.</string>
@@ -342,7 +340,7 @@
 	<string name="download_update">Luchdaich a-nuas (%s)</string>
 	<string name="install_update">Stàlaich</string>
 	<string name="privacy_policy_title">Do phrìobhaideachd</string>
-	<string name="privacy_policy_subtitle">Ged nach cruinnich aplacaid Mastodon fhèin dàta sam bith, dh’fhaoidte gu bheil poileasaidh eadar-dhealaichte aig an fhrithealaiche leis a chlàraicheas tu.\n\nMur aontaich thu ris a’ phoileasaidh aig %s, rach air ais is tagh frithealaiche eile.</string>
+	<string name="privacy_policy_subtitle">Ged nach cruinnich aplacaid Selli fhèin dàta sam bith, dh’fhaoidte gu bheil poileasaidh eadar-dhealaichte aig an fhrithealaiche leis a chlàraicheas tu.\n\nMur aontaich thu ris a’ phoileasaidh aig %s, rach air ais is tagh frithealaiche eile.</string>
 	<string name="i_agree">Gabhaidh mi ris</string>
 	<string name="empty_list">Tha an liosta seo falamh</string>
 	<string name="instance_signup_closed">Chan eil am frithealaiche seo a’ gabhail ri clàraidhean ùra.</string>
@@ -375,7 +373,6 @@
 	<string name="popular_on_mastodon">Fèillmhor air Mastodon</string>
 	<string name="follow_all">Lean na h-uile</string>
 	<string name="server_rules_disagree">Diùlt</string>
-	<string name="privacy_policy_explanation">Gu goirid: Cha chruinnich is cha dèan sinn pròiseasadh air dad sam bith.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Diùlt %s</string>
 	<string name="profile_bio">Cunntas-beatha</string>

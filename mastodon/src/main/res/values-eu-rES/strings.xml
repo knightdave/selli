@@ -191,11 +191,9 @@
 	<string name="settings_gif">Erreproduzitu animatutako abatarrak eta emojiak</string>
 	<string name="settings_custom_tabs">Ireki estekak hemen</string>
 	<string name="settings_notifications">Jakinarazpenak</string>
-	<string name="settings_contribute">Lagundu Mastodon</string>
 	<string name="settings_tos">Erabilera baldintzak</string>
 	<string name="settings_privacy_policy">Pribatutasun gidalerroak</string>
 	<string name="settings_clear_cache">Garbitu multimediaren cachea</string>
-	<string name="settings_app_version">Mastodon Android-entzat v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Multimediaren cachea garbitua</string>
 	<string name="confirm_log_out">Itxi saioa %s?</string>
 	<string name="sensitive_content_explain">Egileak multimedia hau hunkigarritzat markatu du.</string>
@@ -302,7 +300,7 @@
 	<string name="download_update">(%s) deskargatu</string>
 	<string name="install_update">Instalatu</string>
 	<string name="privacy_policy_title">Zure pribatutasuna</string>
-	<string name="privacy_policy_subtitle">Mastodon aplikazioak daturik biltzen ez duen arren, erregistratzen zaren zerbitzariak beste politika bat izan dezake.\n\nEz bazaude %s zerbitzariaren politikarekin ados, atzera egin eta beste zerbitzari bat aukeratu dezakezu.</string>
+	<string name="privacy_policy_subtitle">Selli aplikazioak daturik biltzen ez duen arren, erregistratzen zaren zerbitzariak beste politika bat izan dezake.\n\nEz bazaude %s zerbitzariaren politikarekin ados, atzera egin eta beste zerbitzari bat aukeratu dezakezu.</string>
 	<string name="i_agree">Ados nago</string>
 	<string name="empty_list">Zerrenda hau hutsik dago</string>
 	<string name="instance_signup_closed">Zerbitzari honek ez ditu izen-emate berriak onartzen.</string>
@@ -332,7 +330,6 @@
 	<string name="profile_setup_subtitle">Beti osa dezakezu hau geroago Profila fitxan.</string>
 	<string name="follow_all">Jarraitu denak</string>
 	<string name="server_rules_disagree">Ez ados</string>
-	<string name="privacy_policy_explanation">Laburpena: Ez dugu ezer jasotzen ezta prozesatzen ere.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">%s rekin desados</string>
 	<string name="profile_bio">Biografia</string>

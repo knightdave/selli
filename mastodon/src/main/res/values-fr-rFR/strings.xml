@@ -191,11 +191,9 @@
 	<string name="settings_gif">Jouer les avatars animés et émojis</string>
 	<string name="settings_custom_tabs">Ouvrir les liens dans</string>
 	<string name="settings_notifications">Notifications</string>
-	<string name="settings_contribute">Contribuer à Mastodon</string>
 	<string name="settings_tos">Conditions d’utilisation</string>
 	<string name="settings_privacy_policy">Politique de confidentialité</string>
 	<string name="settings_clear_cache">Vider le cache des médias</string>
-	<string name="settings_app_version">Mastodon pour Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Cache des médias vidé</string>
 	<string name="confirm_log_out">Se déconnecter de %s?</string>
 	<string name="sensitive_content_explain">L’auteur a marqué ce média comme sensible.</string>
@@ -299,7 +297,7 @@
 	<!-- %s is file size -->
 	<string name="download_update">Téléchargement (%s)</string>
 	<string name="install_update">Installer</string>
-	<string name="privacy_policy_subtitle">Bien que l\'application Mastodon ne collecte aucune donnée, le serveur auquel vous vous inscrivez peut avoir une politique différente.\n\nSi vous n\'êtes pas d\'accord avec la politique de %s, vous pouvez revenir en arrière et choisir un serveur différent.</string>
+	<string name="privacy_policy_subtitle">Bien que l\'application Selli ne collecte aucune donnée, le serveur auquel vous vous inscrivez peut avoir une politique différente.\n\nSi vous n\'êtes pas d\'accord avec la politique de %s, vous pouvez revenir en arrière et choisir un serveur différent.</string>
 	<string name="i_agree">J\'accepte</string>
 	<string name="empty_list">Cette liste est vide</string>
 	<string name="instance_signup_closed">Ce serveur n\'accepte pas les nouvelles inscriptions.</string>
@@ -325,7 +323,6 @@
 	<string name="profile_setup_subtitle">Vous pourrez toujours compléter cela plus tard dans l\'onglet Profil.</string>
 	<string name="follow_all">Tout suivre</string>
 	<string name="server_rules_disagree">Refuser</string>
-	<string name="privacy_policy_explanation">TL;DR : Nous ne collectons ni ne traitons quoi que ce soit.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">En désaccord avec %s</string>
 	<string name="profile_bio">Biographie</string>

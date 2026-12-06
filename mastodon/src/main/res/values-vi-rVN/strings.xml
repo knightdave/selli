@@ -178,11 +178,9 @@
 	<string name="settings_gif">Ảnh đại diện và emoji động</string>
 	<string name="settings_custom_tabs">Mở liên kết trong</string>
 	<string name="settings_notifications">Thông báo</string>
-	<string name="settings_contribute">Đóng góp cho Mastodon</string>
 	<string name="settings_tos">Điều khoản dịch vụ</string>
 	<string name="settings_privacy_policy">Chính sách bảo mật</string>
 	<string name="settings_clear_cache">Xóa bộ nhớ đệm</string>
-	<string name="settings_app_version">Mastodon for Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Đã xóa bộ nhớ đệm</string>
 	<string name="confirm_log_out">Đăng xuất %s?</string>
 	<string name="sensitive_content_explain">Media nhạy cảm</string>
@@ -283,7 +281,7 @@
 	<string name="download_update">Tải về (%s)</string>
 	<string name="install_update">Cài đặt</string>
 	<string name="privacy_policy_title">Sự riêng tư của bạn</string>
-	<string name="privacy_policy_subtitle">Mặc dù ứng dụng Mastodon không thu thập bất kỳ dữ liệu nào, máy chủ mà bạn đăng ký có thể có chính sách khác.\n\nNếu không đồng ý với chính sách dành cho %s, bạn có thể quay lại và chọn một máy chủ khác.</string>
+	<string name="privacy_policy_subtitle">Mặc dù ứng dụng Selli không thu thập bất kỳ dữ liệu nào, máy chủ mà bạn đăng ký có thể có chính sách khác.\n\nNếu không đồng ý với chính sách dành cho %s, bạn có thể quay lại và chọn một máy chủ khác.</string>
 	<string name="i_agree">Tôi đồng ý</string>
 	<string name="empty_list">Trống.</string>
 	<string name="instance_signup_closed">Máy chủ này không chấp nhận đăng kí mới.</string>
@@ -313,7 +311,6 @@
 	<string name="profile_setup_subtitle">Bạn có thể sửa sau trong mục Hồ sơ.</string>
 	<string name="follow_all">Theo dõi tất cả</string>
 	<string name="server_rules_disagree">Không đồng ý</string>
-	<string name="privacy_policy_explanation">TL;DR: Chúng tôi không thu thập bất cứ gì.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Không đồng ý với %s</string>
 	<string name="profile_bio">Giới thiệu</string>

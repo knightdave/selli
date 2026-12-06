@@ -191,11 +191,9 @@
 	<string name="settings_gif">Reproducir avatares e emoji animados</string>
 	<string name="settings_custom_tabs">Usar navegador incluído na app</string>
 	<string name="settings_notifications">Notificacións</string>
-	<string name="settings_contribute">Colaborar con Mastodon</string>
 	<string name="settings_tos">Termos do servizo</string>
 	<string name="settings_privacy_policy">Política de privacidade</string>
 	<string name="settings_clear_cache">Limpar caché multimedia</string>
-	<string name="settings_app_version">Mastodon para Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Baleiramos a memoria caché</string>
 	<string name="confirm_log_out">Pechar sesión %s?</string>
 	<string name="sensitive_content_explain">A autora marcou este multimedia como sensible.</string>
@@ -304,7 +302,7 @@
 	<string name="download_update">Descargar (%s)</string>
 	<string name="install_update">Instalar</string>
 	<string name="privacy_policy_title">A túa privacidade</string>
-	<string name="privacy_policy_subtitle">Aínda que a aplicación de Mastodon non recolle ningún dato, o servidor no que te rexistres pode ter unha política diferente.\n\nSe non estás de acordo coa política de %s, podes volver atrás e elixir outro servidor.</string>
+	<string name="privacy_policy_subtitle">Aínda que a aplicación de Selli non recolle ningún dato, o servidor no que te rexistres pode ter unha política diferente.\n\nSe non estás de acordo coa política de %s, podes volver atrás e elixir outro servidor.</string>
 	<string name="i_agree">Acepto</string>
 	<string name="empty_list">A lista está baleira</string>
 	<string name="instance_signup_closed">O servidor non acepta novos rexistros.</string>
@@ -337,7 +335,6 @@
 	<string name="popular_on_mastodon">Popular en Mastodon</string>
 	<string name="follow_all">Seguir a todas</string>
 	<string name="server_rules_disagree">Non aceptar</string>
-	<string name="privacy_policy_explanation">Resumo: non recollemos nin procesamos nada.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Rexeitar %s</string>
 	<string name="profile_bio">Biografía</string>

@@ -34,7 +34,6 @@
     <string name="sk_user_post_notifications_off">تم تعطيل إشعارات النشر لـ %s</string>
     <string name="sk_check_for_update">تحقق من وجود تحديثات</string>
     <string name="sk_no_update_available">لا يتوفر تحديث</string>
-    <string name="sk_settings_contribute">المساهمة في Megalodon</string>
     <string name="sk_settings_show_federated_timeline">إظهار الخيط الفديرالي</string>
     <string name="sk_notification_type_status">المنشورات</string>
     <string name="sk_settings_profile">إعداد الملف التعريفي</string>
@@ -75,13 +74,11 @@
         <item quantity="other"/>
     </plurals>
     <string name="sk_icon_bed">سرير</string>
-    <string name="sk_app_name">‌</string>
     <string name="sk_create">إنشاء</string>
     <string name="sk_settings_show_boosts">إظهار إعادات النشر</string>
     <string name="sk_color_palette_material3">النظام</string>
     <string name="sk_color_palette_pink">وردي</string>
     <string name="sk_color_palette_purple">أرجواني</string>
-    <string name="sk_update_available">موشيدون %s جاهز للتنزيل.</string>
     <string name="sk_available_languages">اللغات المتوفرة</string>
     <string name="sk_language_name">%1$s (%2$s)</string>
     <string name="sk_color_palette_green">أخضر</string>
@@ -97,7 +94,6 @@
     <string name="sk_settings_about">عن التطبيق</string>
     <string name="sk_settings_auth">إعدادات الأمان</string>
     <string name="sk_settings_rules">القواعد</string>
-    <string name="sk_settings_donate">تبرع</string>
     <string name="sk_undo_reblog">إلغاء إعادة النشر</string>
     <string name="sk_reblog_as">إعادة النشر بحساب آخر</string>
     <string name="sk_quote_post">أنشر بخصوصه</string>

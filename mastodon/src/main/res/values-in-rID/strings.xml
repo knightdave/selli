@@ -178,11 +178,9 @@
 	<string name="settings_gif">Mainkan avatar dan emoji beranimasi</string>
 	<string name="settings_custom_tabs">Gunakan peramban dalam aplikasi</string>
 	<string name="settings_notifications">Notifikasi</string>
-	<string name="settings_contribute">Berkontribusi ke Mastodon</string>
 	<string name="settings_tos">Ketentuan layanan</string>
 	<string name="settings_privacy_policy">Kebijakan privasi</string>
 	<string name="settings_clear_cache">Hapus tembolok media</string>
-	<string name="settings_app_version">Mastodon for Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Tembolok media dihapus</string>
 	<string name="confirm_log_out">Keluar dari %s?</string>
 	<string name="sensitive_content_explain">Pengirim telah menandai media ini sebagai sensitif.</string>
@@ -284,7 +282,7 @@
 	<string name="download_update">Unduh (%s)</string>
 	<string name="install_update">Pasang</string>
 	<string name="privacy_policy_title">Privasi Anda</string>
-	<string name="privacy_policy_subtitle">Walaupun aplikasi Mastodon tidak mengumpulkan data apa pun, server yang Anda daftarkan di sana dapat memiliki kebijakan yang berbeda.\n\nJika Anda tidak setuju dengan kebijakan %s, Anda dapat kembali dan pilih server yang lain.</string>
+	<string name="privacy_policy_subtitle">Walaupun aplikasi Selli tidak mengumpulkan data apa pun, server yang Anda daftarkan di sana dapat memiliki kebijakan yang berbeda.\n\nJika Anda tidak setuju dengan kebijakan %s, Anda dapat kembali dan pilih server yang lain.</string>
 	<string name="i_agree">Saya Setuju</string>
 	<string name="empty_list">Daftar ini kosong</string>
 	<string name="instance_signup_closed">Server ini tidak menerima pendaftaran baru.</string>
@@ -317,7 +315,6 @@
 	<string name="popular_on_mastodon">Populer di Mastodon</string>
 	<string name="follow_all">Ikuti semua</string>
 	<string name="server_rules_disagree">Tolak</string>
-	<string name="privacy_policy_explanation">Kesimpulan: Kami tidak mengumpulkan atau memproses apa pun.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Tidak setuju dengan %s</string>
 	<string name="profile_bio">Deskripsi</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Fixado</string>
     <string name="sk_filtered">Filtrado: %s</string>
     <string name="sk_expand">Expandir</string>
@@ -26,12 +25,10 @@
     <string name="sk_confirm_pin_post">Queres fixar esta publicação ao teu perfil\?</string>
     <string name="sk_pinning">A fixar publicação…</string>
     <string name="sk_federated_timeline">Federação</string>
-    <string name="sk_update_available">Megalodon %s pronto a descarregar.</string>
     <string name="sk_follow_requests">Pedidos para seguir</string>
     <string name="sk_accept_follow_request">Aceitar pedido para seguir</string>
     <string name="sk_example_domain">exemplo.social</string>
     <string name="sk_settings_enable_marquee">Desligar deslocamento de texto nas barras de título</string>
-    <string name="sk_settings_contribute">Contribuir para o Megalodon</string>
     <string name="sk_bookmark_as">Guardar com outra conta</string>
     <string name="sk_bookmarked_as">Guardado como %s</string>
     <string name="sk_already_bookmarked">Já guardado</string>
@@ -41,7 +38,6 @@
     <string name="sk_settings_auth">Configurações de segurança</string>
     <string name="sk_settings_rules">Regras</string>
     <string name="sk_settings_about">Sobre a aplicação</string>
-    <string name="sk_settings_donate">Doar</string>
     <string name="sk_settings_tabs_disable_swipe">Desligar deslocação entre separadores</string>
     <string name="sk_settings_color_palette">Paleta de cores</string>
     <string name="sk_color_palette_material3">Sistema</string>
@@ -142,7 +138,6 @@
     <string name="sk_clear_recent_languages">Apagar idiomas usados recentemente</string>
     <string name="sk_confirm_clear_recent_languages">De certeza que quer apagar os seus idiomas usados recentemente\?</string>
     <string name="sk_welcome_title">Bem-vindo/a!</string>
-    <string name="sk_welcome_text">Saudações do tubarão! Para começar, introduz o nome do domínio da tua instância nativa abaixo.</string>
     <string name="sk_settings_posting">Preferências de publicação</string>
     <string name="sk_delete_notification">Apagar notificação</string>
     <string name="sk_delete_notification_confirm_action">Apagar notificação</string>
@@ -192,10 +187,8 @@
     <string name="sk_settings_reply_visibility_following">Respostas para os meus seguidores</string>
     <string name="sk_settings_reply_visibility_self">Respostas para mim</string>
     <string name="sk_settings_show_interaction_counts">Mostrar número de interações</string>
-    <string name="sk_settings_app_version">Megalodon %1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Marcar conteúdo como sensível</string>
     <string name="sk_user_post_notifications_on">Ligar notificações de publicação para %s</string>
-    <string name="sk_update_ready">Megalodon %s descarregado e pronto a instalar.</string>
     <string name="sk_check_for_update">A verificar atualizações</string>
     <string name="sk_no_update_available">Sem atualizações disponíveis</string>
     <string name="sk_settings_show_federated_timeline">Mostrar linha do tempo unificada</string>

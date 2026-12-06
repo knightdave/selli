@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sk_pinned_posts">Kiinnitetty</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_filtered">Suodatettu: %s</string>
     <string name="sk_settings_emoji_reactions">Ota emojireaktiot käyttöön</string>
     <string name="sk_settings_emoji_reactions_in_lists">Näytä emojireaktiot aikajanoissa</string>
@@ -38,7 +37,6 @@
     <string name="sk_list_timelines">Listat</string>
     <string name="sk_clear_recent_languages">Tyhjennä viimeksi käytetyt kielet</string>
     <string name="sk_welcome_title">Tervetuloa!</string>
-    <string name="sk_settings_contribute">Tue Megalodonia</string>
     <string name="sk_settings_auto_reveal_equal_spoilers">Avaa automaattisesti samat sisältövaroitukset vastauksissa</string>
     <string name="sk_settings_auto_reveal_nobody">Ei koskaan</string>
     <string name="sk_settings_auto_reveal_author">Saman tilin vastauksissa</string>
@@ -146,7 +144,6 @@
     <string name="sk_settings_reply_visibility_following">Vastaukset seuraamilleni</string>
     <string name="sk_settings_reply_visibility_self">Vastaukset minulle</string>
     <string name="sk_settings_show_interaction_counts">Näytä laskimet</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Merkitse media arkaluontoiseksi</string>
     <string name="sk_federated_timeline_info_banner">Nämä ovat uusimmat julkaisut yleiseltä aikajanalta.</string>
     <string name="sk_lists_with_user">Listoja joissa on %s</string>
@@ -156,13 +153,11 @@
     <string name="sk_color_palette_red">Punainen</string>
     <string name="sk_color_palette_yellow">Keltainen</string>
     <string name="sk_translate_post">Käännä</string>
-    <string name="sk_welcome_text">Hai tervehtii sinua! Päästäksesi alkuun kirjoita koti-instanssisi osoite alla olevaan ruutuun.</string>
     <string name="sk_example_domain">example.social</string>
     <string name="sk_settings_filters">Suodatinasetukset</string>
     <string name="sk_settings_auth">Turvallisuusasetukset</string>
     <string name="sk_settings_rules">Säännöt</string>
     <string name="sk_settings_about">Tietoa sovelluksesta</string>
-    <string name="sk_settings_donate">Lahjoita</string>
     <string name="sk_delete_notification_confirm">Oletko varma, että haluat poistaa ilmoituksen\?</string>
     <string name="sk_settings_publish_button_text">Julkaisupainikkeen teksti</string>
     <string name="sk_quote_post">Kirjoita julkaisu tästä</string>
@@ -312,11 +307,9 @@
     <string name="sk_settings_collapse_long_posts">Kätke pitkien julkaisujen loppuosa</string>
     <string name="sk_reacted_with">%1$s reagoi %2$s</string>
     <string name="sk_notification_action_replied">Vastaus lähetetty käyttäjälle %s</string>
-    <string name="sk_update_ready">Megalodon %s on ladattu ja valmis asennettavaksi.</string>
     <string name="sk_check_for_update">Etsi päivityksiä</string>
     <string name="sk_no_update_available">Ei päivityksiä saatavilla</string>
     <string name="sk_follow_requests">Seuraamispyynnöt</string>
-    <string name="sk_update_available">Megalodon %s on valmis ladattavaksi.</string>
     <string name="sk_accept_follow_request">Hyväksy seuraamispyyntö</string>
     <string name="sk_settings_always_reveal_content_warnings">Avaa sisältövaroitukset aina</string>
     <string name="sk_settings_show_federated_timeline">Näytä yleinen aikajana</string>

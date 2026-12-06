@@ -217,11 +217,9 @@
 	<string name="settings_gif">Leisti animuotus avatarus ir jaustukus</string>
 	<string name="settings_custom_tabs">Atidaryti nuorodas per</string>
 	<string name="settings_notifications">Pranešimai</string>
-	<string name="settings_contribute">Prisidėti prie Mastodon</string>
 	<string name="settings_tos">Paslaugų teikimo sąlygos</string>
 	<string name="settings_privacy_policy">Privatumo politika</string>
 	<string name="settings_clear_cache">Išvalyti medijos talpyklą</string>
-	<string name="settings_app_version">Mastodon, skirta Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Išvalyta medijos talpykla</string>
 	<string name="confirm_log_out">Atsijungti iš %s?</string>
 	<string name="sensitive_content_explain">Autorius (-ė) šią mediją pažymėjo kaip jautrią.</string>
@@ -340,7 +338,7 @@
 	<string name="download_update">Atsisiųsti (%s)</string>
 	<string name="install_update">Degti</string>
 	<string name="privacy_policy_title">Tavo privatumas</string>
-	<string name="privacy_policy_subtitle">Nors Mastodon programėlė nerenka jokių duomenų, serveris, per kurį užsiregistruoji, gali turėti kitokią politiką.\n\nJei nesutinki su %s politika, gali grįžti ir pasirinkti kitą serverį.</string>
+	<string name="privacy_policy_subtitle">Nors Selli programėlė nerenka jokių duomenų, serveris, per kurį užsiregistruoji, gali turėti kitokią politiką.\n\nJei nesutinki su %s politika, gali grįžti ir pasirinkti kitą serverį.</string>
 	<string name="i_agree">Sutinku</string>
 	<string name="empty_list">Šis sąrašas tuščias.</string>
 	<string name="instance_signup_closed">Šis serveris nepriima naujų registracijų.</string>
@@ -370,7 +368,6 @@
 	<string name="profile_setup_subtitle">Tai visada gali užbaigti vėliau Profilio skirtuke.</string>
 	<string name="follow_all">Sekti viską</string>
 	<string name="server_rules_disagree">Nesutinku</string>
-	<string name="privacy_policy_explanation">PL;N: mes nieko nerenkame ir neapdorojame.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Nesutikti su %s</string>
 	<string name="profile_bio">Biografija</string>

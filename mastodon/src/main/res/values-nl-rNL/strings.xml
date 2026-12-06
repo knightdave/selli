@@ -191,11 +191,9 @@
 	<string name="settings_gif">Geanimeerde profielfoto\'s en emoji\'s afspelen</string>
 	<string name="settings_custom_tabs">Links openen in</string>
 	<string name="settings_notifications">Meldingen</string>
-	<string name="settings_contribute">Bijdragen aan Mastodon</string>
 	<string name="settings_tos">Gebruiksvoorwaarden</string>
 	<string name="settings_privacy_policy">Privacybeleid</string>
 	<string name="settings_clear_cache">Mediabuffer leegmaken</string>
-	<string name="settings_app_version">Mastodon voor Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Mediabuffer leeggemaakt</string>
 	<string name="confirm_log_out">Afmelden van %s?</string>
 	<string name="sensitive_content_explain">De auteur heeft deze media als gevoelig aangemerkt.</string>
@@ -302,7 +300,7 @@
 	<string name="download_update">Downloaden (%s)</string>
 	<string name="install_update">Installeren</string>
 	<string name="privacy_policy_title">Jouw privacy</string>
-	<string name="privacy_policy_subtitle">Hoewel de Mastodon-app geen gegevens verzamelt, kan de server waar je je aanmeldt een ander beleid hebben.\n\nAls je niet akkoord gaat met het beleid voor %s, kun je teruggaan en een andere server kiezen.</string>
+	<string name="privacy_policy_subtitle">Hoewel de Selli-app geen gegevens verzamelt, kan de server waar je je aanmeldt een ander beleid hebben.\n\nAls je niet akkoord gaat met het beleid voor %s, kun je teruggaan en een andere server kiezen.</string>
 	<string name="i_agree">Ik ga akkoord</string>
 	<string name="empty_list">Deze lijst is leeg</string>
 	<string name="instance_signup_closed">Deze server accepteert geen nieuwe registraties.</string>
@@ -332,7 +330,6 @@
 	<string name="profile_setup_subtitle">Je kunt dit later altijd aanvullen op het tabblad Profiel.</string>
 	<string name="follow_all">Volg iedereen</string>
 	<string name="server_rules_disagree">Ik ga niet akkoord</string>
-	<string name="privacy_policy_explanation">TL;DR: We verzamelen of verwerken niets.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Niet akkoord met %s</string>
 	<string name="profile_bio">Bio</string>

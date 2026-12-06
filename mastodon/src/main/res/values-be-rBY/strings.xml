@@ -217,11 +217,9 @@
 	<string name="settings_gif">Прайграваць аніміраваныя аватары і эмодзі</string>
 	<string name="settings_custom_tabs">Выкарыстоўваць убудаваны браўзер</string>
 	<string name="settings_notifications">Апавяшчэнні</string>
-	<string name="settings_contribute">Унесці ўклад у Mastodon</string>
 	<string name="settings_tos">Умовы выкарыстання</string>
 	<string name="settings_privacy_policy">Палітыка прыватнасці</string>
 	<string name="settings_clear_cache">Ачысціць кэш медыя</string>
-	<string name="settings_app_version">Mastodon для Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Кэш медыя ачышчаны</string>
 	<string name="confirm_log_out">Выйсці з %s?</string>
 	<string name="sensitive_content_explain">Аўтар пазначыў гэтае медыя як адчувальнае.</string>
@@ -342,7 +340,7 @@
 	<string name="download_update">Спампаваць (%s)</string>
 	<string name="install_update">Усталяваць</string>
 	<string name="privacy_policy_title">Ваша прыватнасць</string>
-	<string name="privacy_policy_subtitle">Нягледзячы на ​​тое, што праграма Mastodon не збірае даных, сервер, на якім вы рэгіструецеся, можа мець іншую палітыку.\n\nКалі вы адмовіцеся ад палітыкі %s, вы можаце вярнуцца і выбраць іншы сервер.</string>
+	<string name="privacy_policy_subtitle">Нягледзячы на ​​тое, што праграма Selli не збірае даных, сервер, на якім вы рэгіструецеся, можа мець іншую палітыку.\n\nКалі вы адмовіцеся ад палітыкі %s, вы можаце вярнуцца і выбраць іншы сервер.</string>
 	<string name="i_agree">Я згодны</string>
 	<string name="empty_list">Гэты ліст пусты</string>
 	<string name="instance_signup_closed">Гэты сервер не прымае новыя рэгістрацыі.</string>
@@ -375,7 +373,6 @@
 	<string name="popular_on_mastodon">Папулярна на Mastodon</string>
 	<string name="follow_all">Падпісацца на ўсіх</string>
 	<string name="server_rules_disagree">Не згодны</string>
-	<string name="privacy_policy_explanation">Мы нічога не збіраем і не апрацоўваем.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Не згодны з %s</string>
 	<string name="profile_bio">Пра мяне</string>

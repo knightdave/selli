@@ -4,7 +4,6 @@
     <string name="sk_collapse">Co-theannaich</string>
     <string name="sk_pinned_posts">Prìnichte</string>
     <string name="sk_clear_recent_languages">Falamhaich na cànain o chionn goirid</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pin_post">Prìnich ris a’ phròifil</string>
     <string name="sk_settings_always_reveal_content_warnings">Leudaich rabhaidhean susbainte an-còmhnaidh</string>
     <string name="sk_bookmark_as">Cuir ris na comharran-lìn aig cunntas eile</string>
@@ -63,7 +62,6 @@
     <string name="sk_settings_continues_playback_summary">Leig le meadhanan a tha ’gan cluich cumail a’ dol thairis air a’ chluiche ùr</string>
     <string name="sk_settings_load_new_posts">Luchdaich postaichean ùra gu fèin-obrachail</string>
     <string name="sk_settings_show_interaction_counts">Seall cunntas na h-eadar-ghabhail</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Cuir comharra gu bheil am meadhan frionasach</string>
     <string name="sk_federated_timeline">Co-nasgadh</string>
     <string name="sk_alt_text_missing_title">Tha roghainn teacsa a dhìth</string>
@@ -121,7 +119,6 @@
     <string name="sk_color_palette_yellow">Buidhe</string>
     <string name="sk_confirm_clear_recent_languages">A bheil thu cinnteach gu bheil thu airson na cànain o chionn goirid fhalamhachadh\?</string>
     <string name="sk_welcome_title">Fàilte!</string>
-    <string name="sk_welcome_text">Tha an cearban ’gad fhàilteachadh! Airson tòiseachadh, cuir a-steach ainm àrainne an ionstans-dhachaigh agad gu h-ìosal.</string>
     <string name="sk_example_domain">ball-eisimpleir.social</string>
     <string name="sk_settings_profile">Suidhich pròifil</string>
     <string name="sk_settings_posting">Roghainnean postaidh</string>
@@ -198,13 +195,10 @@
     <string name="sk_user_post_notifications_on">Chuir thu brathan nam post air dha %s</string>
     <string name="sk_user_post_notifications_off">Chuir thu brathan nam post dheth dha %s</string>
     <string name="sk_federated_timeline_info_banner">Seo na postaichean as ùire leis na daoine sa cho-nasgadh agad.</string>
-    <string name="sk_update_available">Tha Megalodon %s deiseil ri luchdadh a-nuas.</string>
-    <string name="sk_update_ready">Chaidh Megalodon %s a luchdadh a-nuas is tha e deiseil ri stàladh.</string>
     <string name="sk_check_for_update">Thoir sùil airson ùrachadh</string>
     <string name="sk_no_update_available">Chan eil ùrachadh ri fhaighinn</string>
     <string name="sk_list_timelines">Liostaichean</string>
     <string name="sk_follow_requests">Iarrtasan leantainn</string>
-    <string name="sk_settings_contribute">Cuidich le leasachadh Megalodon</string>
     <string name="sk_settings_show_federated_timeline">Seall an loidhne-ama cho-naisgte</string>
     <string name="sk_notification_type_status">Postaichean</string>
     <string name="sk_notification_type_posts">Brathan puist</string>
@@ -214,7 +208,6 @@
     <string name="sk_available_languages">Cànain ri am faighinn</string>
     <string name="sk_settings_tabs_disable_swipe">Cuir grad-shlaighdeadh eadar tabaichean à comas</string>
     <string name="sk_settings_about">Mun aplacaid</string>
-    <string name="sk_settings_donate">Thoir tabhartas dhuinn</string>
     <string name="sk_delete_notification_confirm">A bheil thu cinnteach gu bheil thu airson am brath seo a sguabadh às\?</string>
     <string name="sk_settings_enable_delete_notifications">Cuir sguabadh às nam brathan an comas</string>
     <string name="sk_settings_translate_only_opened">Na eadar-theangaich ach postaichean a chaidh fhosgladh</string>

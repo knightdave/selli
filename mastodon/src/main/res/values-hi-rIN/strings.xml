@@ -183,7 +183,6 @@
 	<string name="settings_behavior">बर्ताव</string>
 	<string name="settings_custom_tabs">ऐप में ब्राउज़र इस्तेमाल करें</string>
 	<string name="settings_notifications">नोटिफिकेशन</string>
-	<string name="settings_contribute">Mastodon को दान करें</string>
 	<string name="settings_tos">सर्विस की शर्ते</string>
 	<string name="settings_privacy_policy">प्राइवसी पॉलिसी</string>
 	<string name="settings_clear_cache">मीडिया कैश साफ करें</string>
@@ -220,7 +219,7 @@
 	<string name="download_update">डाउनलोड करें (%s)</string>
 	<string name="install_update">इंस्टॉल करें</string>
 	<string name="privacy_policy_title">आपकी प्राइवसी</string>
-	<string name="privacy_policy_subtitle">वैसे तो Mastodon ऐप कोई डाटा इकट्ठा नहीं करता, लेकिन आपके सर्वर की पॉलिसी अलग हो सकती है।\n\nअगर आपको %s के पॉलिसी से दिक्कत है, तो आप पीछे जाकर कोई दूसरा सर्वर चुन सकते है।</string>
+	<string name="privacy_policy_subtitle">वैसे तो Selli ऐप कोई डाटा इकट्ठा नहीं करता, लेकिन आपके सर्वर की पॉलिसी अलग हो सकती है।\n\nअगर आपको %s के पॉलिसी से दिक्कत है, तो आप पीछे जाकर कोई दूसरा सर्वर चुन सकते है।</string>
 	<string name="empty_list">ये लिस्ट खाली है</string>
 	<string name="add_bookmark">बुकमार्क करें</string>
 	<string name="remove_bookmark">बुकमार्क हटाएं</string>
@@ -236,7 +235,6 @@
 	<string name="profile_add_row">लाइन जोड़ें</string>
 	<string name="profile_setup">प्रोफाइल सेटअप</string>
 	<string name="follow_all">सबको फॉलो करें</string>
-	<string name="privacy_policy_explanation">छोटे शब्दों में, हम कुछ भी इकट्ठा या प्रॉसेस नहीं करते है।</string>
 	<!-- %s is server domain -->
 	<string name="profile_bio">बायो</string>
 	<!-- Shown in a progress dialog when you tap "follow all" -->

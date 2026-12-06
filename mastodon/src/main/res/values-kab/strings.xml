@@ -147,11 +147,9 @@
 	<string name="settings_gif">Urar s yivaṭaren d yimujiten yettembiwilen</string>
 	<string name="settings_custom_tabs">Seqdec deg yiminig web usliɣ</string>
 	<string name="settings_notifications">Ilɣa</string>
-	<string name="settings_contribute">Ttekki deg usenfar Mastodon</string>
 	<string name="settings_tos">Tiwtilin n useqdec</string>
 	<string name="settings_privacy_policy">Tasertit tabaḍnit</string>
 	<string name="settings_clear_cache">Sfeḍ takatut tuffirt n umidyat</string>
-	<string name="settings_app_version">Mastodon i Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Takatut tuffirt n umidyat tettwasfeḍ</string>
 	<string name="more_options">Ugar n yiɣewwaren</string>
 	<string name="new_post">Tasuffeɣt tamaynut</string>

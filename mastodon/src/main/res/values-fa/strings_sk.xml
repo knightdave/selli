@@ -2,7 +2,6 @@
 <resources>
     <string name="sk_pinned_posts">سنجاق شده</string>
     <string name="sk_confirm_pin_post_title">سنجاق فرسته به نمایه</string>
-    <string name="sk_app_name">مگالودون</string>
     <string name="sk_pin_post">سنجاق به نمایه</string>
     <string name="sk_pinning">درحال سنجاق کردن فرسته…</string>
     <string name="sk_unpin_post">برداشتن سنجاق از نمایه</string>
@@ -16,7 +15,6 @@
     <string name="sk_no_update_available">به‌روزرسانی موجود نیست</string>
     <string name="sk_settings_reply_visibility_all">همه پاسخ‌ها</string>
     <string name="sk_mark_media_as_sensitive">علامت‌گذاری رسانه به عنوان حساس</string>
-    <string name="sk_update_available">مگالودون %s آماده بارگیری است.</string>
     <string name="sk_follow_requests">درخواست‌های پی‌گیری</string>
     <string name="sk_accept_follow_request">پذیرفتن درخواست پی‌گیری</string>
     <string name="sk_reject_follow_request">رد درخواست پی‌گیری</string>
@@ -38,7 +36,6 @@
     <string name="sk_settings_filters">پیکربندی پالایه</string>
     <string name="sk_settings_auth">تنظیمات امنیتی</string>
     <string name="sk_settings_about">درباره کاره</string>
-    <string name="sk_settings_donate">اعانه</string>
     <string name="sk_clear_all_notifications">پاک‌سازی همه اعلانات</string>
     <string name="sk_clear_all_notifications_confirm_action">حذف همه</string>
     <string name="sk_settings_publish_button_text">متن دکمه انتشار</string>
@@ -64,7 +61,6 @@
     <string name="sk_settings_support_local_only">پشتیبانی کارساز از ارسال فرسته فقط محلی</string>
     <string name="sk_settings_show_boosts">نمایش تقویت‌ها</string>
     <string name="sk_notification_type_update">فرسته‌های ویرایش شده</string>
-    <string name="sk_update_ready">مگالودون %s بارگیری شده و آماده نصب است.</string>
     <string name="sk_open_with_account">باز کردن با حساب دیگر</string>
     <string name="sk_confirm_delete_draft_title">حذف پیش نویس</string>
     <string name="sk_draft">پیش‌نویس</string>
@@ -75,7 +71,6 @@
     <string name="sk_confirm_pin_post">آیا می‌خواهید این فرسته را به نمایه خود سنجاق کنید؟</string>
     <string name="sk_confirm_unpin_post">آیا می‌خواهید سنجاق این فرسته را بردارید؟</string>
     <string name="sk_lists_with_user">سیاهه‌هایی با %s</string>
-    <string name="sk_settings_app_version">مگالودون v%1$s (%2$d)</string>
     <string name="sk_settings_posting">ترجیحات ارسال فرسته</string>
     <string name="sk_translated_using">با استفاده از %s ترجمه شده است</string>
     <string name="sk_translate_show_original">نمایش اصلی</string>
@@ -167,7 +162,6 @@
     <string name="sk_changelog">گزارش تغییرات</string>
     <string name="sk_federated_timeline_info_banner">این‌ها جدیدترین فرسته‌های اعضای فدریشن شماست.</string>
     <string name="sk_settings_always_reveal_content_warnings">همیشه هشدارهای محتوا را آشکار کن</string>
-    <string name="sk_settings_contribute">کمک به مگالودون</string>
     <string name="sk_settings_show_federated_timeline">نمایش خط زمانی فدریتد</string>
     <string name="sk_settings_translate_only_opened">فقط فرسته‌های باز شده را ترجمه کنید</string>
     <string name="sk_settings_translation_availability_note_unavailable">%s به نظر نمی‌رسد از ترجمه پشتیبانی کند.</string>
@@ -269,7 +263,6 @@
     <string name="sk_hashtag_timeline_local_only_switch">فقط فرسته‌های محلی نمایش داده شود؟</string>
     <string name="sk_quoting_user">نقل قول %s</string>
     <string name="sk_settings_reply_visibility">نمایانی پاسخ</string>
-    <string name="sk_welcome_text">کوسه به شما سلام می کند! برای شروع، لطفاً نام دامنه نمونه خانه خود را در زیر وارد کنید.</string>
     <string name="sk_reblog_with_visibility">تقویت با نمایانی</string>
     <string name="sk_settings_reduce_motion">کاهش حرکت در انیمیشن‌ها</string>
     <string name="sk_notify_posts_info_banner">اگر آگاهی‌های فرسته را برای برخی از افراد فعال کنید، فرسته‌های جدید آنها در اینجا ظاهر می‌شود.</string>

@@ -59,6 +59,7 @@ public class GoogleMadeMeAddThisFragment extends ToolbarFragment{
 	private View buttonBar;
 	private Instance instance;
 	private ArrayList<Item> items=new ArrayList<>();
+	private Item serverPolicyItem;
 	private Call currentRequest;
 	private ItemsAdapter itemsAdapter;
 	private ElevationOnScrollListener onScrollListener;
@@ -78,8 +79,12 @@ public class GoogleMadeMeAddThisFragment extends ToolbarFragment{
 		setNavigationBarColor(UiUtils.getThemeColor(activity, R.attr.colorM3Surface));
 		instance=Parcels.unwrap(getArguments().getParcelable("instance"));
 
-		items.add(new Item("Mastodon for Android Privacy Policy", getString(R.string.privacy_policy_explanation), "joinmastodon.org", "https://joinmastodon.org/android/privacy", "https://joinmastodon.org/favicon-32x32.png"));
-		loadServerPrivacyPolicy();
+		// The server's policy is listed right away, so the link is there even if its title cannot be fetched.
+		if(serverPolicyItem==null){
+			serverPolicyItem=new Item(getString(R.string.settings_privacy_policy), instance.uri, instance.uri, "https://"+instance.uri+"/terms", "https://"+instance.uri+"/favicon.ico");
+			items.add(serverPolicyItem);
+			loadServerPrivacyPolicy();
+		}
 	}
 
 	@Override
@@ -176,12 +181,13 @@ public class GoogleMadeMeAddThisFragment extends ToolbarFragment{
 					if(!response.isSuccessful())
 						return;
 					Document doc=Jsoup.parse(Objects.requireNonNull(body).byteStream(), Objects.requireNonNull(body.contentType()).charset(StandardCharsets.UTF_8).name(), req.url().toString());
-					final Item item=new Item(doc.title(), null, instance.uri, req.url().toString(), "https://"+instance.uri+"/favicon.ico");
+					final String title=doc.title();
 					Activity activity=getActivity();
-					if(activity!=null){
+					if(activity!=null && !TextUtils.isEmpty(title)){
 						activity.runOnUiThread(()->{
-							items.add(item);
-							itemsAdapter.notifyItemInserted(items.size()-1);
+							serverPolicyItem.title=title;
+							if(itemsAdapter!=null)
+								itemsAdapter.notifyItemChanged(items.indexOf(serverPolicyItem));
 						});
 					}
 				}

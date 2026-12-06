@@ -8,7 +8,6 @@
     <string name="sk_available_languages">可用語言</string>
     <string name="sk_language_name">%1$s (%2$s)</string>
     <string name="sk_welcome_title">歡迎!</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">釘選</string>
     <string name="sk_confirm_delete_and_redraft_title">刪除嘟文以重新撰寫</string>
     <string name="sk_pin_post">釘選到個人資料中</string>
@@ -23,12 +22,10 @@
     <string name="sk_settings_show_boosts">顯示轉發</string>
     <string name="sk_settings_load_new_posts">自動載入新嘟文</string>
     <string name="sk_settings_show_interaction_counts">顯示互動次數</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_user_post_notifications_on">開啟 %s 的嘟文通知</string>
     <string name="sk_user_post_notifications_off">關閉 %s 的嘟文通知</string>
     <string name="sk_federated_timeline">聯邦時間軸</string>
     <string name="sk_federated_timeline_info_banner">這些是你的聯邦宇宙中的最新嘟文.</string>
-    <string name="sk_update_available">Megalodon %s 已準備好下載.</string>
     <string name="sk_check_for_update">檢查更新</string>
     <string name="sk_no_update_available">已經是最新版本</string>
     <string name="sk_list_timelines">列表</string>
@@ -37,13 +34,11 @@
     <string name="sk_reject_follow_request">拒絕跟隨請求</string>
     <string name="sk_settings_enable_marquee">停用標題列的自動捲動文字</string>
     <string name="sk_settings_show_federated_timeline">顯示聯邦時間軸</string>
-    <string name="sk_settings_contribute">為 Megalodon 貢獻</string>
     <string name="sk_delete_and_redraft">刪除以重新撰寫</string>
     <string name="sk_confirm_pin_post">要將這篇嘟文釘選到個人資料中嗎\?</string>
     <string name="sk_confirm_delete_and_redraft">要刪除並重新撰寫這篇嘟文嗎\?</string>
     <string name="sk_image_description">相片描述</string>
     <string name="sk_mark_media_as_sensitive">標記媒體為敏感內容</string>
-    <string name="sk_update_ready">Megalodon %s 已完成下載並正在等待安裝.</string>
     <string name="sk_settings_always_reveal_content_warnings">總是顯示敏感內容</string>
     <string name="sk_settings_color_palette">調色盤</string>
     <string name="sk_translate_show_original">以原語言表示</string>
@@ -80,7 +75,6 @@
     <string name="sk_quote_post">在新嘟文中引述</string>
     <string name="sk_blocked_accounts">已封鎖的帳號</string>
     <string name="sk_your_lists">您的清單</string>
-    <string name="sk_settings_donate">捐款</string>
     <string name="sk_timeline_home">首頁</string>
     <string name="sk_settings_lock_account">手動審查新的跟隨者</string>
     <string name="sk_schedule_post">排定時間發佈</string>

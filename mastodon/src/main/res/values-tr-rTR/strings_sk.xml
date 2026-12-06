@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Sabitlenmiş</string>
     <string name="sk_delete_and_redraft">Sil ve yeniden taslak oluştur</string>
     <string name="sk_confirm_delete_and_redraft_title">Gönderiyi sil ve yeniden taslak oluştur</string>
@@ -27,8 +26,6 @@
     <string name="sk_settings_load_new_posts">Yeni gönderileri otomatik olarak yükle</string>
     <string name="sk_settings_show_interaction_counts">Etkileşim sayılarını göster</string>
     <string name="sk_trending_links_info_banner">Bu haberler Fediverse\'de konuşuluyor.</string>
-    <string name="sk_update_available">Megalodon %s indirilmeye hazır.</string>
-    <string name="sk_update_ready">Megalodon %s indirildi ve kuruluma hazır.</string>
     <string name="sk_check_for_update">Güncellemeyi kontrol edin</string>
     <string name="sk_no_update_available">Güncelleme mevcut değil</string>
     <string name="sk_list_timelines">Listeler</string>
@@ -38,7 +35,6 @@
     <string name="sk_lists_with_user">%s içeren listeler</string>
     <string name="sk_settings_always_reveal_content_warnings">İçerik uyarılarını her zaman göster</string>
     <string name="sk_settings_enable_marquee">Başlık çubuklarında kayan metni etkinleştir</string>
-    <string name="sk_settings_contribute">Megalodon\'a katkıda bulunun</string>
     <string name="sk_settings_show_federated_timeline">Federasyon zaman çizelgesini göster</string>
     <string name="sk_notification_type_status">Gönderiler</string>
     <string name="sk_notification_type_posts">Bildirim gönder</string>
@@ -68,7 +64,6 @@
     <string name="sk_settings_auth">Güvenlik ayarları</string>
     <string name="sk_settings_rules">Kurallar</string>
     <string name="sk_settings_about">Uygulama hakkında</string>
-    <string name="sk_settings_donate">Bağış yap</string>
     <string name="sk_delete_notification">Bildirimi sil</string>
     <string name="sk_delete_notification_confirm_action">Bildirimi sil</string>
     <string name="sk_clear_all_notifications">Tüm bildirimleri temizle</string>
@@ -77,11 +72,9 @@
     <string name="sk_settings_enable_delete_notifications">Bildirimleri silmeyi etkinleştir</string>
     <string name="sk_settings_publish_button_text">Yayımla düğmesi metni</string>
     <string name="sk_settings_publish_button_text_title">Yayımla düğmesinin metnini özelleştir</string>
-    <string name="sk_welcome_text">Köpekbalığı sizi selamlıyor! Başlamak için lütfen aşağıya ana örneğinizin alan adını girin.</string>
     <string name="sk_delete_notification_confirm">Bu bildirimi silmek istediğinizden emin misiniz?</string>
     <string name="sk_clear_recent_languages">Son kullanılan dilleri temizle</string>
     <string name="sk_settings_translate_only_opened">Sadece açılan gönderileri çevir</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Medyayı hassas olarak işaretleyin</string>
     <string name="sk_user_post_notifications_on">%s için gönderi bildirimleri açıldı</string>
     <string name="sk_user_post_notifications_off">%s için gönderi bildirimleri kapatıldı</string>

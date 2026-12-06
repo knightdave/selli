@@ -187,11 +187,9 @@
 	<string name="settings_gif">Animált avatarok és hangulatjelek lejátszása</string>
 	<string name="settings_custom_tabs">Hivatkozások megnyitása</string>
 	<string name="settings_notifications">Értesítések</string>
-	<string name="settings_contribute">Közreműködés a Mastodonhoz</string>
 	<string name="settings_tos">Felhasználási feltételek</string>
 	<string name="settings_privacy_policy">Adatvédelmi szabályzat</string>
 	<string name="settings_clear_cache">Gyorsítótár törlése</string>
-	<string name="settings_app_version">Mastodon Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Gyorsítótár törölve</string>
 	<string name="confirm_log_out">Kijelentkezik a %s felhasználói fiókból?</string>
 	<string name="sensitive_content_explain">A szerző ezt a médiát érzékenynek jelölte meg.</string>
@@ -294,7 +292,7 @@
 	<!-- %s is file size -->
 	<string name="download_update">(%s) letöltése</string>
 	<string name="install_update">Telepítés</string>
-	<string name="privacy_policy_subtitle">Bár a Mastodon app nem gyűjt adatokat, a kiszolgáló, melyen bejelentkezik rendelkezhet más szabályokkal.\n\nHa nem ért egyet a %s szabályzatával, visszamehet és választhat egy másik kiszolgálót.</string>
+	<string name="privacy_policy_subtitle">Bár a Selli app nem gyűjt adatokat, a kiszolgáló, melyen bejelentkezik rendelkezhet más szabályokkal.\n\nHa nem ért egyet a %s szabályzatával, visszamehet és választhat egy másik kiszolgálót.</string>
 	<string name="empty_list">A lista üres</string>
 	<string name="instance_signup_closed">Ez a szerver nem fogad új regisztrációkat.</string>
 	<string name="text_copied">A szöveg a vágólapra másolva</string>
@@ -317,7 +315,6 @@
 	<string name="profile_setup_subtitle">Ezt később is bármikor kitöltheti a Profil fülön.</string>
 	<string name="follow_all">Összes követése</string>
 	<string name="server_rules_disagree">Elutasítás</string>
-	<string name="privacy_policy_explanation">Röviden: Nem gyűjtünk és nem dolgozunk fel semmit.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Nem egyezek bele a %s szabályzatába</string>
 	<string name="profile_bio">Bemutatkozás</string>

@@ -11,7 +11,6 @@
     <string name="sk_unpin_post">Desanclar del perfil</string>
     <string name="sk_confirm_unpin_post_title">Desanclar publicación del perfil</string>
     <string name="sk_confirm_unpin_post">¿En serio quieres desanclar esta publicación\?</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_unpinning">Desanclando publicación…</string>
     <string name="sk_image_description">Descripción de la imagen</string>
     <string name="sk_visibility_unlisted">No listada</string>
@@ -24,8 +23,6 @@
     <string name="sk_user_post_notifications_off">Desactivadas las notificaciones de publicaciones para %s</string>
     <string name="sk_federated_timeline">Federación</string>
     <string name="sk_federated_timeline_info_banner">Estas son las publicaciones más recientes de las personas de tu federación.</string>
-    <string name="sk_update_available">Megalodon %s está listo para descargar.</string>
-    <string name="sk_update_ready">Megalodon %s se ha descargado y está listo para instalarse.</string>
     <string name="sk_check_for_update">Buscar actualizaciones</string>
     <string name="sk_no_update_available">No hay actualizaciones disponibles</string>
     <string name="sk_list_timelines">Listas</string>
@@ -35,9 +32,7 @@
     <string name="sk_lists_with_user">Listas con %s</string>
     <string name="sk_settings_always_reveal_content_warnings">Mostrar siempre advertencias de contenido</string>
     <string name="sk_settings_enable_marquee">Desactivar desplazamiento de texto los encabezados</string>
-    <string name="sk_settings_contribute">Contribuir a Megalodon</string>
     <string name="sk_settings_show_federated_timeline">Mostrar cronología federada</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_notification_type_status">Publicaciones</string>
     <string name="sk_notification_type_posts">Notificaciones de publicación</string>
     <string name="sk_settings_color_palette">Paleta de color</string>
@@ -55,7 +50,6 @@
     <string name="sk_language_name">%1$s (%2$s)</string>
     <string name="sk_confirm_clear_recent_languages">¿En serio quieres borrar los idiomas usados recientemente\?</string>
     <string name="sk_clear_recent_languages">Borrar idiomas usados recientemente</string>
-    <string name="sk_welcome_text">¡El tiburón te saluda! Para empezar, introduce a continuación el nombre del dominio de tu instancia.</string>
     <string name="sk_example_domain">ejemplo.social</string>
     <string name="sk_welcome_title">¡Bienvenid@!</string>
     <string name="sk_color_palette_material3">Sistema</string>
@@ -66,7 +60,6 @@
     <string name="sk_settings_auth">Ajustes de seguridad</string>
     <string name="sk_settings_rules">Reglas</string>
     <string name="sk_settings_about">Acerca de la aplicación</string>
-    <string name="sk_settings_donate">Donar</string>
     <string name="sk_settings_tabs_disable_swipe">Desactivar el desplazamiento entre pestañas</string>
     <string name="sk_delete_notification">Eliminar notificación</string>
     <string name="sk_delete_notification_confirm_action">Eliminar la notificación</string>

@@ -15,8 +15,8 @@ Open pull requests against this repository only: `gh pr create --repo knightdave
 Every pull request, every push to `main` and every pushed `v*` tag runs the same jobs, with a read-only token and no secret:
 
 - `scripts`: Gradle wrapper validation, shellcheck, the tests of the release scripts (`scripts/test/`) and the public audit (`scripts/public-audit.sh`: no home or Nix store paths, private, CGNAT or unique local addresses, private DNS suffixes, private keys or key files in the tree or in Selli's commit messages).
-- `build`: `assembleDebug` and `assembleRelease`, the APK identity check (`scripts/check-apk.sh`: package, OAuth scheme, no install permission or upstream update feed) and the signing guards against the debug key and a throwaway key.
-- `device`: `ThreadFragmentTest` on an API 33 emulator. `StoreScreenshotsGenerator` needs real accounts and is not run.
+- `build`: the JVM unit tests (`testDebugUnitTest`, `mastodon/src/test`), `assembleDebug` and `assembleRelease`, the APK identity check (`scripts/check-apk.sh`: package, OAuth scheme, no install permission or upstream update feed) and the signing guards against the debug key and a throwaway key.
+- `device`: every instrumented test except those marked `@LargeTest`, on an API 33 emulator. `StoreScreenshotsGenerator`, the only `@LargeTest` class, needs real accounts and is not run.
 - `check`: passes only when all of the above pass. It is the required status for `main` and the gate of the release job.
 
 The jobs run in parallel and are meant to finish within 10 minutes.
@@ -81,7 +81,7 @@ Building and signing are separate jobs because Gradle runs third-party build cod
 `nix develop` provides JDK 17, SDK platform 33 and build-tools 35.0.0 (see `flake.nix`). Local builds get the placeholder version `0.0.0-local` (versionCode 1) and the release APK stays unsigned:
 
 ```
-nix develop -c ./gradlew assembleDebug assembleRelease
+nix develop -c ./gradlew testDebugUnitTest assembleDebug assembleRelease
 nix develop -c bash scripts/test/release-scripts-test.sh
 nix develop -c python3 scripts/test/publish-release-test.py
 ```

@@ -48,6 +48,7 @@ import org.joinmastodon.android.ui.OutlineProviders;
 import org.joinmastodon.android.ui.drawables.EmptyDrawable;
 import org.joinmastodon.android.ui.utils.UiUtils;
 import org.joinmastodon.android.ui.views.ReorderableLinearLayout;
+import org.joinmastodon.android.utils.MediaAttachmentMimeTypes;
 import org.joinmastodon.android.utils.TransferSpeedTracker;
 import org.parceler.Parcel;
 import org.parceler.Parcels;
@@ -140,11 +141,12 @@ public class ComposeMediaViewController{
 			return false;
 		}
 		Instance instance=fragment.instance;
+		// Also refuses a file without a type, so type is not null below.
+		if(!MediaAttachmentMimeTypes.isAllowed(instance, type)){
+			showMediaAttachmentError(fragment.getString(R.string.media_attachment_unsupported_type, UiUtils.getFileName(uri)));
+			return false;
+		}
 		if(instance!=null && instance.configuration!=null && instance.configuration.mediaAttachments!=null){
-			if(instance.configuration.mediaAttachments.supportedMimeTypes!=null && !instance.configuration.mediaAttachments.supportedMimeTypes.contains(type)){
-				showMediaAttachmentError(fragment.getString(R.string.media_attachment_unsupported_type, UiUtils.getFileName(uri)));
-				return false;
-			}
 			if(!type.startsWith("image/")){
 				int sizeLimit=instance.configuration.mediaAttachments.videoSizeLimit;
 				if(size>sizeLimit){

@@ -110,6 +110,7 @@ import org.joinmastodon.android.ui.views.ComposeEditText;
 import org.joinmastodon.android.ui.views.LinkedTextView;
 import org.joinmastodon.android.ui.views.SizeListenerLinearLayout;
 import org.joinmastodon.android.utils.MastodonLanguage;
+import org.joinmastodon.android.utils.MediaAttachmentMimeTypes;
 import org.joinmastodon.android.utils.StatusTextEncoder;
 import org.parceler.Parcels;
 
@@ -135,6 +136,8 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+
+import androidx.annotation.VisibleForTesting;
 
 import me.grishka.appkit.Nav;
 import me.grishka.appkit.api.Callback;
@@ -183,6 +186,8 @@ public class ComposeFragment extends MastodonToolbarFragment implements OnBackPr
 
 	private Button publishButton, languageButton, scheduleTimeBtn;
 	private PopupMenu contentTypePopup, visibilityPopup, draftOptionsPopup;
+	@VisibleForTesting
+	PopupMenu attachPopup;
 	private ImageButton publishButtonRelocated, mediaBtn, pollBtn, emojiBtn, spoilerBtn, draftsBtn, scheduleDraftDismiss, contentTypeBtn;
 	private View sensitiveBtn;
 	private TextView replyText;
@@ -397,7 +402,7 @@ public class ComposeFragment extends MastodonToolbarFragment implements OnBackPr
 		sensitiveBtn=view.findViewById(R.id.sensitive_item);
 		replyText=view.findViewById(R.id.reply_text);
 
-		PopupMenu attachPopup = new PopupMenu(getContext(), mediaBtn);
+		attachPopup = new PopupMenu(getContext(), mediaBtn);
 		attachPopup.inflate(R.menu.attach);
 		if(UiUtils.isPhotoPickerAvailable())
 			attachPopup.getMenu().findItem(R.id.media).setVisible(true);
@@ -1460,18 +1465,9 @@ public class ComposeFragment extends MastodonToolbarFragment implements OnBackPr
 			intent.addCategory(Intent.CATEGORY_OPENABLE);
 			intent.setType("*/*");
 		}
-		if(!usePhotoPicker && instance.configuration!=null &&
-				instance.configuration.mediaAttachments!=null &&
-				instance.configuration.mediaAttachments.supportedMimeTypes!=null &&
-				!instance.configuration.mediaAttachments.supportedMimeTypes.isEmpty()){
-			intent.putExtra(Intent.EXTRA_MIME_TYPES,
-					instance.configuration.mediaAttachments.supportedMimeTypes.toArray(
-							new String[0]));
-		}else{
-			if(!usePhotoPicker){
-				// If photo picker is being used these are the default mimetypes.
-				intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
-			}
+		// The photo picker offers images and videos itself.
+		if(!usePhotoPicker){
+			intent.putExtra(Intent.EXTRA_MIME_TYPES, MediaAttachmentMimeTypes.getPickerMimeTypes(instance));
 		}
 		intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
 		startActivityForResult(intent, MEDIA_RESULT);
@@ -1813,9 +1809,7 @@ public class ComposeFragment extends MastodonToolbarFragment implements OnBackPr
 
 	@Override
 	public String[] onGetAllowedMediaMimeTypes(){
-		if(instance!=null && instance.configuration!=null && instance.configuration.mediaAttachments!=null && instance.configuration.mediaAttachments.supportedMimeTypes!=null)
-			return instance.configuration.mediaAttachments.supportedMimeTypes.toArray(new String[0]);
-		return new String[]{"image/jpeg", "image/gif", "image/png", "video/mp4"};
+		return MediaAttachmentMimeTypes.getKeyboardMimeTypes(instance);
 	}
 
 	private String sanitizeMediaDescription(String description){

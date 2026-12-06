@@ -88,13 +88,22 @@ nix develop -c python3 scripts/test/publish-release-test.py
 
 ## Launcher icon
 
-Selli still ships Moshidon's launcher icon. To replace it with the Selli icon, swap these resources and keep their names:
+The launcher icon is a mammoth painted in ochre on limestone. `branding/selli-mammoth-ochre.png` is the approved painting (SHA-256 `b2fe42ecdf403a9529b28c8bab11af984754b2feb7fdd2facb8d1f0a8fdd3055`). `scripts/make-launcher-icon.py` makes the icon's resources from it and refuses any other file:
 
-- `mastodon/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml`: adaptive icon definitions (API 26+). They point to `@drawable/ic_launcher_foreground`, `@drawable/ic_launcher_monochrome` (themed icon) and the background color `@color/shortcut_icon_background`.
-- `mastodon/src/main/res/drawable/ic_launcher_foreground.xml` and `ic_launcher_monochrome.xml`: the vector layers of the adaptive icon.
-- `mastodon/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png` and `ic_launcher_round.png`: bitmap icons for Android 6 and 7.
-- `mastodon/src/debug/res/` holds the debug build's own icon variants (`mipmap-*`, `drawable/ic_launcher_foreground_debug.xml`, `ic_launcher_foreground_monochrome_debug.xml`, `values/ic_launcher_background.xml`).
-- Optional, same branding family: `mastodon/src/main/res/drawable/logo.xml` (logo on the welcome screen) and `drawable*/ic_ntf_logo.*` (notification icon).
+```
+nix develop .#icon -c python3 scripts/make-launcher-icon.py [--preview <dir>]
+```
+
+The `icon` shell of `flake.nix` provides Python with Pillow, NumPy and SciPy, and potrace. The script uses only the painting's own pixels: it frames and scales the painting, extends the stone with blocks of its clean limestone and traces the themed icon from the paint. Its docstring describes each step. With the pinned tools of the `icon` shell, it writes the same files on every machine. `--preview` also renders the full, round, masked, small, themed and debug icons into `<dir>`. Do not edit the generated files: change the script and run it again.
+
+- `mastodon/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml` (kept by hand): the adaptive icon for API 26+, with the background `@color/ic_launcher_background`, the foreground `@mipmap/ic_launcher_foreground` and the themed icon `@drawable/ic_launcher_monochrome`. The manifest uses them as `android:icon` and `android:roundIcon`.
+- `mastodon/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_foreground.webp`: the 108dp foreground layer, the painting on a full layer of stone. The mammoth lies within 31dp of the centre, inside the 66dp safe zone, so no launcher mask cuts the tusk, trunk or tail.
+- `mipmap-*/ic_launcher.webp` and `ic_launcher_round.webp`: the square and round bitmap icons for Android 6 to 7.1.
+- `drawable/ic_launcher_monochrome.xml`: the mammoth's silhouette for themed icons (Android 13+).
+- `values/ic_launcher_background.xml`: the colour of the stone.
+- `mastodon/src/debug/res/`: the same bitmaps and background colour in greyscale, so the debug build is easy to tell from the release build next to it.
+
+The notification icon (`drawable*/ic_ntf_logo.*`) and the logo on the welcome screen (`drawable/logo.xml`) are separate resources and are still Moshidon's.
 
 ## Repository notes
 

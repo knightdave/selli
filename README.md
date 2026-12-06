@@ -31,7 +31,7 @@ Android refuses an update signed with a different key, so a release that does no
 
 - Name, application ID, OAuth callback, OAuth client name and HTTP user agent are Selli's own.
 - The in-app GitHub updater and the Google Play, F-Droid and nightly build variants are removed; Obtainium is the only update channel.
-- The launcher icon is still Moshidon's for now.
+- The launcher icon is Selli's own, a mammoth painted in ochre on limestone. The notification icon is still Moshidon's.
 
 For the features of the app itself, see the [Moshidon README](https://github.com/LucasGGamerM/moshidon/blob/master/README.md). Problems found in Selli should not be reported to the Moshidon project unless they are reproduced in Moshidon itself.
 

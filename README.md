@@ -31,7 +31,7 @@ Android refuses an update signed with a different key, so a release that does no
 - The in-app GitHub updater and the Google Play, F-Droid and nightly build variants are removed; Obtainium is the only update channel.
 - The launcher icon is still Moshidon's for now.
 
-For the features of the app itself, see the [Moshidon README](https://github.com/LucasGGamerM/moshidon/blob/master/README.md). Please report problems with Selli here, not to the Moshidon project.
+For the features of the app itself, see the [Moshidon README](https://github.com/LucasGGamerM/moshidon/blob/master/README.md). Problems found in Selli should not be reported to the Moshidon project unless they are reproduced in Moshidon itself.
 
 ## Building and releasing
 

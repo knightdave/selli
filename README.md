@@ -1,10 +1,8 @@
 # Selli
 
-Selli is a personal fork of [Moshidon](https://github.com/LucasGGamerM/moshidon), the Material You client for Mastodon and other fediverse servers on Android.
+Selli is a Material You client for Mastodon and other fediverse servers on Android. It is a personal project, distributed only through GitHub Releases.
 
-- Based on Moshidon `2.3.0+fork.110.moshinda` (upstream commit `b6a4211af93e3ae0b5b4baca6acce30cec601f5c`). The full upstream history is kept in this repository.
-- Application ID `pl.rycerz.selli`, so Selli installs next to Moshidon instead of replacing it.
-- Selli registers itself on your server as its own OAuth app, "Selli", with the callback `selli-android-auth://callback`. You sign in to your accounts again in Selli; nothing is shared with an installed Moshidon.
+The app has, among others, the federated timeline and the local timelines of other servers, unlisted posting, local-only posting on servers that support it, drafts and scheduled posts, bookmarks, lists, filtered posts shown with a warning, translation, personal notes on profiles, and reply and bookmark actions in notifications. Selli is for Android only; there is no iOS version.
 
 ## Installation (Obtainium only)
 
@@ -27,19 +25,25 @@ Every release is built and signed by GitHub Actions with the same Selli key. Its
 
 Android refuses an update signed with a different key, so a release that does not match this fingerprint is not a Selli release.
 
-## Differences from Moshidon
+## About this app
 
-- Name, application ID, OAuth callback, OAuth client name and HTTP user agent are Selli's own.
-- The in-app GitHub updater and the Google Play, F-Droid and nightly build variants are removed; Obtainium is the only update channel.
-- The launcher icon is Selli's own, a mammoth painted in ochre on limestone. The notification icon is still Moshidon's.
+- Application ID `pl.rycerz.selli`. Selli installs as its own app next to Moshidon and other Mastodon clients, and replaces none of them.
+- Selli registers itself on your server as its own OAuth app, "Selli", with the callback `selli-android-auth://callback`. You sign in to your accounts in Selli; nothing is shared with an installed Moshidon.
+- The launcher icon is Selli's own, a mammoth painted in ochre on limestone. The notification icon and the logo on the welcome screen are the mammoth's silhouette.
 
-For the features of the app itself, see the [Moshidon README](https://github.com/LucasGGamerM/moshidon/blob/master/README.md). Problems found in Selli should not be reported to the Moshidon project unless they are reproduced in Moshidon itself.
+To report a problem, open an [issue](https://github.com/knightdave/selli/issues) with the Selli version (Settings > About), your Android version and device.
 
 ## Building and releasing
 
-See [RELEASING.md](RELEASING.md) for the CI checks, version numbering, how a release is built, signed and published, and local builds.
+See [RELEASING.md](RELEASING.md) for the CI checks, version numbering, how a release is built, signed and published, local builds and the launcher icon.
 
-## Credits
+## License
+
+This project is released under the [GPL-3.0 License](./LICENSE), like the projects it is based on.
+
+## Origin and credits
+
+Selli is a fork of [Moshidon](https://github.com/LucasGGamerM/moshidon), based on Moshidon `2.3.0+fork.110.moshinda` (upstream commit `b6a4211af93e3ae0b5b4baca6acce30cec601f5c`). The full upstream history is kept in this repository. Selli does not sync with Moshidon.
 
 Selli is built on the work of:
 
@@ -47,6 +51,10 @@ Selli is built on the work of:
 - [Megalodon](https://github.com/sk22/megalodon) by sk22 and contributors, which Moshidon forks,
 - [Mastodon for Android](https://github.com/mastodon/mastodon-android), the official app both are based on.
 
-## License
+Differences from Moshidon:
 
-This project is released under the [GPL-3.0 License](./LICENSE), like the projects it is based on.
+- Name, application ID, OAuth callback, OAuth client name and HTTP user agent are Selli's own.
+- The in-app GitHub updater and the Google Play, F-Droid and nightly build variants are removed; Obtainium is the only update channel.
+- The launcher icon, the notification icon and the logo on the welcome screen are Selli's own mammoth.
+
+Problems found in Selli should not be reported to the Moshidon project unless they are reproduced in Moshidon itself.

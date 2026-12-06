@@ -1,20 +1,20 @@
 ---
-name: Feature/UI request
-about: Suggest an idea for this project
+name: Feature or UI request
+about: Suggest a change to Selli
 title: ''
 labels: feature
 assignees: ''
 
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+**Problem**
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+What is missing or hard to do now?
 
-**Describe alternatives you've considered**
-If applicable: a clear and concise description of any alternative solutions or features you've considered.
+**Proposed change**
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+What should Selli do instead?
+
+**Alternatives and context**
+
+Optional. Other solutions you considered, screenshots or examples.

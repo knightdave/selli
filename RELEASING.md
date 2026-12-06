@@ -91,10 +91,10 @@ nix develop -c python3 scripts/test/publish-release-test.py
 The launcher icon is a mammoth painted in ochre on limestone. `branding/selli-mammoth-ochre.png` is the approved painting (SHA-256 `b2fe42ecdf403a9529b28c8bab11af984754b2feb7fdd2facb8d1f0a8fdd3055`). `scripts/make-launcher-icon.py` makes the icon's resources from it and refuses any other file:
 
 ```
-nix develop .#icon -c python3 scripts/make-launcher-icon.py [--preview <dir>]
+nix develop .#icon -c python3 scripts/make-launcher-icon.py
 ```
 
-The `icon` shell of `flake.nix` provides Python with Pillow, NumPy and SciPy, and potrace. The script uses only the painting's own pixels: it frames and scales the painting, extends the stone with blocks of its clean limestone and traces the themed icon from the paint. Its docstring describes each step. With the pinned tools of the `icon` shell, it writes the same files on every machine. `--preview` also renders the full, round, masked, small, themed and debug icons into `<dir>`. Do not edit the generated files: change the script and run it again.
+The `icon` shell of `flake.nix` provides Python with Pillow, NumPy and SciPy, and potrace. The script uses only the painting's own pixels: it frames and scales the painting, extends the stone with blocks of its clean limestone and traces the themed icon, the notification icon and the welcome logo from the paint. Its docstring describes each step. With the pinned tools of the `icon` shell, it writes the same files on every machine. With `--preview DIR` (for example `--preview ../selli-previews`), it also renders the full, round, masked, small, themed and debug icons, the notification icon and the welcome logo into `DIR`. Do not edit the generated files: change the script and run it again.
 
 - `mastodon/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml` (kept by hand): the adaptive icon for API 26+, with the background `@color/ic_launcher_background`, the foreground `@mipmap/ic_launcher_foreground` and the themed icon `@drawable/ic_launcher_monochrome`. The manifest uses them as `android:icon` and `android:roundIcon`.
 - `mastodon/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_foreground.webp`: the 108dp foreground layer, the painting on a full layer of stone. The mammoth lies within 31dp of the centre, inside the 66dp safe zone, so no launcher mask cuts the tusk, trunk or tail.
@@ -103,7 +103,7 @@ The `icon` shell of `flake.nix` provides Python with Pillow, NumPy and SciPy, an
 - `values/ic_launcher_background.xml`: the colour of the stone.
 - `mastodon/src/debug/res/`: the same bitmaps and background colour in greyscale, so the debug build is easy to tell from the release build next to it.
 
-The notification icon (`drawable*/ic_ntf_logo.*`) and the logo on the welcome screen (`drawable/logo.xml`) are separate resources and are still Moshidon's.
+The notification icon and the logo on the welcome screen are the mammoth's silhouette, made by the same script: `drawable-anydpi-v24/ic_ntf_logo.xml` with the `drawable-*dpi/ic_ntf_logo.png` fallbacks for Android 6, and `drawable/logo.xml`.
 
 ## Repository notes
 

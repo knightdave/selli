@@ -1,10 +1,8 @@
 ---
-name: It's something else…
-about: Issues that can't be categorized as feature requests or bug reports
+name: Something else
+about: Anything that is not a bug report or a feature request
 title: ''
 labels: ''
 assignees: ''
 
 ---
-
-

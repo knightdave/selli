@@ -4,7 +4,7 @@ GitHub Actions (`.github/workflows/ci.yml`) tests every change, and builds, sign
 
 ## Branches
 
-- `main`: Selli. A ruleset makes changes arrive through pull requests and requires the `check` status before a merge; `main` cannot be force-pushed or deleted. Another ruleset keeps `v*` tags from being moved or deleted.
+- `main`: Selli. A ruleset makes changes arrive through pull requests and requires the `check` status before a merge; `main` cannot be force-pushed or deleted. Another ruleset keeps `v*` tags from being moved or deleted, and published releases are immutable (repository setting): their assets cannot change once they are public, which is why a release is completed as a draft first.
 - `upstream-main`: Moshidon's `main` branch as it was when this repository was forked, kept for reference. Selli does not sync with Moshidon.
 - `selli/initial-obtainium`: the branch of the first Selli release, kept as history.
 

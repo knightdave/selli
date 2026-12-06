@@ -2,7 +2,8 @@
 # Usage: signing-test.sh <build-tools dir> <unsigned release apk> <debug apk>
 # Checks the signing guards without any secret:
 #   - check-signing-cert.sh refuses an APK signed by another key (the debug key),
-#     and refuses a malformed pin file;
+#     accepts it when its certificate is the pinned one, and refuses a malformed
+#     pin file;
 #   - sign-apk.sh, given a throwaway key, refuses to write an output APK.
 # Needs keytool (JDK) and the Android build-tools.
 set -euo pipefail
@@ -22,6 +23,14 @@ elif grep -q 'is signed by' "$tmp/err"; then
     pass "the debug-signed APK is refused by the certificate check"
 else
     fail "the debug-signed APK is refused for another reason: $(cat "$tmp/err")"
+fi
+
+debug_digest=$("$tools/apksigner" verify --print-certs "$debug" 2>/dev/null | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+printf '%s\n' "$debug_digest" > "$tmp/debug-pin"
+if "$here/check-signing-cert.sh" "$tools/apksigner" "$debug" "$tmp/debug-pin" >"$tmp/log" 2>&1; then
+    pass "an APK signed by the pinned certificate passes the certificate check"
+else
+    fail "an APK signed by the pinned certificate is refused: $(cat "$tmp/log")"
 fi
 
 printf 'not a digest\n' > "$tmp/bad-pin"

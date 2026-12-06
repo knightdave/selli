@@ -4,7 +4,7 @@ GitHub Actions (`.github/workflows/ci.yml`) tests every change, and builds, sign
 
 ## Branches
 
-- `main`: Selli. Changes arrive through pull requests; the `check` status must pass before a merge.
+- `main`: Selli. A ruleset makes changes arrive through pull requests and requires the `check` status before a merge; `main` cannot be force-pushed or deleted. Another ruleset keeps `v*` tags from being moved or deleted.
 - `upstream-main`: Moshidon's `main` branch as it was when this repository was forked, kept for reference. Selli does not sync with Moshidon.
 - `selli/initial-obtainium`: the branch of the first Selli release, kept as history.
 
@@ -12,9 +12,9 @@ Open pull requests against this repository only: `gh pr create --repo knightdave
 
 ## Checks
 
-Every pull request, every push to `main` and every pushed tag runs the same jobs, with a read-only token and no secret:
+Every pull request, every push to `main` and every pushed `v*` tag runs the same jobs, with a read-only token and no secret:
 
-- `scripts`: Gradle wrapper validation, shellcheck, the tests of the release scripts (`scripts/test/`) and the public audit (`scripts/public-audit.sh`: no home or Nix store paths, private IP addresses, private keys or key files in the tree or in Selli's commit messages).
+- `scripts`: Gradle wrapper validation, shellcheck, the tests of the release scripts (`scripts/test/`) and the public audit (`scripts/public-audit.sh`: no home or Nix store paths, private, CGNAT or unique local addresses, private DNS suffixes, private keys or key files in the tree or in Selli's commit messages).
 - `build`: `assembleDebug` and `assembleRelease`, the APK identity check (`scripts/check-apk.sh`: package, OAuth scheme, no install permission or upstream update feed) and the signing guards against the debug key and a throwaway key.
 - `device`: `ThreadFragmentTest` on an API 33 emulator. `StoreScreenshotsGenerator` needs real accounts and is not run.
 - `check`: passes only when all of the above pass. It is the required status for `main` and the gate of the release job.
@@ -24,8 +24,10 @@ The jobs run in parallel and are meant to finish within 10 minutes.
 ## Versions
 
 - versionCode is `11001 + N`, where `N` is the run number of `ci.yml`. It stays above `11001`, the code of the first Selli release, and grows with every run. Never rename `ci.yml`: a renamed workflow starts counting again at 1.
-- A push to `main` publishes a pre-release: tag `pre-N`, versionName `<next patch>-pre.N`, where the next patch follows the highest `vX.Y.Z` tag reachable from the commit (`1.0.0-pre.N` before the first tag). Pre-releases are marked as such and never become the latest release, so Obtainium ignores them unless "Include prereleases" is turned on.
+- A push to `main` publishes a pre-release named `<next patch>-pre.N` with the tag `v<next patch>-pre.N`, where the next patch follows the highest `vX.Y.Z` tag reachable from the commit (`3.0.0-pre.N` before the first tag). Pre-releases are marked as such and never become the latest release, so Obtainium ignores them unless "Include prereleases" is turned on.
 - A pushed tag `vX.Y.Z` (no leading zeros) on a commit of `main` publishes a normal release with versionName `X.Y.Z`, marked as the latest release. This is what Obtainium installs.
+- Selli's own numbers start at 3.0.0. Obtainium orders a repository's releases by the `X.Y.Z` in their tags, and the first Selli release is tagged `2.3.0+fork.110.selli.1`, so a lower number such as `v1.0.0` would never be offered. The release job refuses a `vX.Y.Z` that is not above every published normal release.
+- Tag and versionName carry the same version, so Obtainium's version detection matches the installed app. Obtainium compares only `X.Y.Z`: a pre-release `X.Y.Z-pre.N` and the later release `vX.Y.Z` look equal to it. Users who include pre-releases may be offered the older pre-release until the next push to `main`; the stable channel is not affected.
 
 ## Make a release
 
@@ -33,27 +35,35 @@ Pick a commit of `main` whose push run passed, then tag and push it:
 
 ```
 git fetch origin main
-git tag -a v1.0.0 -m "Selli 1.0.0" <commit>
-git push origin v1.0.0
+git tag -a v3.0.0 -m "Selli 3.0.0" <commit>
+git push origin v3.0.0
 ```
 
-The tag needs no signature. Push one release tag at a time and wait for its release job. A pushed release tag is never moved or deleted; a broken release is fixed by the next version.
+The tag needs no signature. Push one release tag at a time, and not while a push run of `main` is still releasing: a tag run is refused when a published release already records a versionCode as high as its own, and then the next version tag is the way forward. A pushed release tag is never moved or deleted; a broken release is fixed by the next version.
 
 ## How a release is built
 
-The release job runs only for pushes to `main` and `v*` tags of `knightdave/selli`, and only after `check` passed on the same commit:
+Releases run only for pushes to `main` and `v*` tags of `knightdave/selli`, only after `check` passed on the same commit, and in two jobs:
 
-1. `scripts/check-release-ref.sh` accepts `main`, or a `vX.Y.Z` tag that points at the run's commit, which must be in the history of `origin/main`. Anything else stops the job before any secret is used.
+`release-build` (read-only token, no secret):
+
+1. `scripts/check-release-ref.sh` accepts `main`, or a `vX.Y.Z` tag that points at the run's commit, which must be in the history of `origin/main`. Anything else stops the run.
 2. `scripts/version.sh` sets the channel, tag, versionName and versionCode.
-3. Gradle builds the unsigned release APK with that version (`-Pselli.versionCode`, `-Pselli.versionName`).
-4. The `Sign APK` step is the only step that receives the signing secrets `SELLI_KEYSTORE_BASE64`, `SELLI_KEYSTORE_PASSWORD` and `SELLI_KEY_ALIAS`. It writes the keystore and the password under `umask 077` into a private directory of the runner, runs `scripts/sign-apk.sh` (zipalign, apksigner with the password as a file reference, v1 to v3 signatures) and removes both files when the step ends; a later `if: always()` step removes anything left.
-5. `scripts/check-apk.sh` checks package and version of the signed APK, and `scripts/check-signing-cert.sh` requires exactly one signer with the certificate pinned in `release/signing-cert.sha256`.
-6. `scripts/publish-release.py` publishes `selli.apk` (see below).
+3. Gradle builds the unsigned release APK with that version (`-Pselli.versionCode`, `-Pselli.versionName`), `scripts/check-apk.sh` checks it, and the job uploads it as an artifact.
+
+`release` (environment `release`, `contents: write`, on a fresh runner that never runs Gradle or other project build code):
+
+4. The ref guard runs again on the same commit before any secret.
+5. The `Sign APK` step is the only step that receives the signing secrets `SELLI_KEYSTORE_BASE64`, `SELLI_KEYSTORE_PASSWORD` and `SELLI_KEY_ALIAS`. It writes the keystore and the password under `umask 077` into a private directory of the runner, runs `scripts/sign-apk.sh` (zipalign, apksigner with the password as a file reference, v1 to v3 signatures) and removes both files when the step ends; a later `if: always()` step removes anything left.
+6. `scripts/check-apk.sh` checks package and version of the signed APK, and `scripts/check-signing-cert.sh` requires exactly one signer with the certificate pinned in `release/signing-cert.sha256`.
+7. `scripts/publish-release.py` publishes `selli.apk` (see below).
+
+Building and signing are separate jobs because Gradle runs third-party build code (plugins and dependencies); nothing it might leave running can reach the signing secrets.
 
 ## Signing key
 
 - The key never changes: PKCS12, alias `selli-release`, RSA 4096, valid until 2054-04-23, certificate SHA-256 `52a509a204ba4fb33821661a74336cee8ad71759085ecc89ce106b7dd3785cba` (`release/signing-cert.sha256`). Android and Obtainium refuse to upgrade an installed Selli signed by another key.
-- The key lives in the three repository secrets above. GitHub secrets are write-only: they can be replaced, not read back, and only a workflow run can use them.
+- The key lives in the three secrets above, stored in the GitHub environment `release`, whose deployment rules admit only `main` and `v*` tags. A workflow pushed on any other branch cannot use them. GitHub secrets are write-only: they can be replaced, not read back, and only a workflow run can use them.
 - A certificate mismatch stops the release. It is a question for the owner, never a reason to change the pin.
 
 ## Publication
@@ -62,8 +72,8 @@ The release job runs only for pushes to `main` and `v*` tags of `knightdave/sell
 
 - A rerun of a run that already published verifies that release and changes nothing. A published release whose asset differs from the run's APK is left as it is and fails the run.
 - A draft of the same tag, left by an interrupted attempt, is deleted and made again. Drafts are never public.
-- A main run is skipped when a newer `pre-N` release is already published, so an older build never follows a newer one.
-- A `pre-N` tag without a release, or two releases with one tag, stop the run for inspection by hand.
+- A main run is skipped when a published release already records a higher versionCode, so an older build never follows a newer one. A tag run in that situation is refused instead (push the next version tag).
+- A pre-release tag without a release or on another commit, two releases with one tag, or a release with two `versionCode` lines stop the run for inspection by hand.
 
 ## Local builds
 

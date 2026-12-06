@@ -3,7 +3,7 @@
 
 State (FAKE_GH_STATE): {"releases": [...], "tags": {name: {"type": ..., "sha": ...}},
 "tag_objects": {sha: commit sha}, "next_id": n, "files": {release id: path},
-"no_digest": bool, "fail": [command words]}. Every call is appended to FAKE_GH_LOG.
+"no_digest": bool, "pages": bool, "fail": [command words]}. Every call is appended to FAKE_GH_LOG.
 """
 
 import hashlib
@@ -49,7 +49,13 @@ def main():
         path = [a for a in args[1:] if a.startswith('repos/')][0]
         parts = path.split('?')[0].split('/')
         if parts[3] == 'releases' and len(parts) == 4:
-            print(json.dumps([public(r) for r in state['releases']]))
+            releases = [public(r) for r in state['releases']]
+            if state.get('pages') and len(releases) > 1:
+                # gh --paginate prints one JSON array per page, back to back.
+                half = len(releases) // 2
+                print(json.dumps(releases[:half]) + json.dumps(releases[half:]))
+            else:
+                print(json.dumps(releases))
             return
         if parts[3] == 'releases':
             rid = int(parts[4])

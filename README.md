@@ -15,7 +15,7 @@ Selli is distributed only as `selli.apk` on the [GitHub Releases](https://github
 3. Obtainium picks the `selli.apk` asset of the latest release. Install it and confirm the Android installer prompt.
 4. Updates arrive through Obtainium. Selli has no built-in updater and never downloads APKs on its own.
 
-Every push to `main` also publishes a pre-release (`pre-N`). Obtainium ignores those unless you turn on "Include prereleases" for Selli.
+Every push to `main` also publishes a pre-release (`vX.Y.Z-pre.N`). Obtainium ignores those unless you turn on "Include prereleases" for Selli.
 
 Selli is not published in Google Play, F-Droid, IzzyOnDroid or any other store.
 

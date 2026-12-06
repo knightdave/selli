@@ -32,21 +32,22 @@ c2=$(commit two)
 git update-ref refs/remotes/origin/main "$c2"
 
 # version.sh
-expect_out "main without v tags is 1.0.0-pre.N" \
-    "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=pre-7\nSELLI_VERSION_NAME=1.0.0-pre.7\nSELLI_VERSION_CODE=11008')" \
+expect_out "main without v tags is 3.0.0-pre.N" \
+    "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=v3.0.0-pre.7\nSELLI_VERSION_NAME=3.0.0-pre.7\nSELLI_VERSION_CODE=11008')" \
     "$here/version.sh" refs/heads/main 7
 git tag v1.2.3 "$c1"
 git tag v1.10.0-rc "$c1"
 git tag -a -m old v1.2.9 "$c1"
+git tag v7.0.0-pre.3 "$c1"
 expect_out "main takes the patch after the highest reachable vX.Y.Z" \
-    "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=pre-12\nSELLI_VERSION_NAME=1.2.10-pre.12\nSELLI_VERSION_CODE=11013')" \
+    "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=v1.2.10-pre.12\nSELLI_VERSION_NAME=1.2.10-pre.12\nSELLI_VERSION_CODE=11013')" \
     "$here/version.sh" refs/heads/main 12
 git checkout -q -b side "$c1"
 c3=$(commit side)
 git tag v9.0.0 "$c3"
 git checkout -q main
 expect_out "an unreachable tag is ignored" \
-    "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=pre-13\nSELLI_VERSION_NAME=1.2.10-pre.13\nSELLI_VERSION_CODE=11014')" \
+    "$(printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=v1.2.10-pre.13\nSELLI_VERSION_NAME=1.2.10-pre.13\nSELLI_VERSION_CODE=11014')" \
     "$here/version.sh" refs/heads/main 13
 expect_out "a tag run takes its name from the tag" \
     "$(printf 'SELLI_CHANNEL=stable\nSELLI_RELEASE_TAG=v2.0.1\nSELLI_VERSION_NAME=2.0.1\nSELLI_VERSION_CODE=11021')" \
@@ -68,6 +69,7 @@ expect_ok "an annotated tag on main is accepted" "$here/check-release-ref.sh" re
 expect_fail "a tag outside main is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v9.0.0 "$c3"
 expect_fail "a tag on another commit is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v1.2.3 "$c2"
 expect_fail "a non-release tag name is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v1.10.0-rc "$c1"
+expect_fail "a pre-release tag is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v7.0.0-pre.3 "$c1"
 expect_fail "a missing tag is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/tags/v3.0.0 "$c2"
 expect_fail "another branch is refused" 'Release ref refused' "$here/check-release-ref.sh" refs/heads/side "$c3"
 
@@ -78,7 +80,8 @@ cd "$audit"
 git checkout -q -b audit-test
 expect_ok "the repository itself passes the audit" "$here/public-audit.sh" HEAD
 for bad in 'see /home/someone/project' 'path /Users/someone/x' '/nix/store/0123456789abcdefghijklmnopqrstuv-pkg' \
-    'host 192.168.1.20 here' 'net 10.1.2.3:22' 'peer 172.20.0.5' '-----BEGIN OPENSSH PRIVATE KEY-----'; do
+    'host 192.168.1.20 here' 'net 10.1.2.3:22' 'peer 172.20.0.5' 'vpn 100.101.2.3' 'ula fd12:3456::1' \
+    'box.lan' 'nas.home.arpa:8080' 'node.tail1234.ts.net' '-----BEGIN OPENSSH PRIVATE KEY-----'; do
     git checkout -q audit-test
     git checkout -q -b "bad-$RANDOM"
     printf '%s\n' "$bad" > docs-test.txt
@@ -98,7 +101,7 @@ git commit -q -m "add key"
 expect_fail "a tracked keystore fails the audit" 'Key file tracked: release.p12' "$here/public-audit.sh" HEAD
 git checkout -q audit-test
 git checkout -q -b fine
-printf 'version 10.1.2 and 1.10.0.1 are not addresses\n' > docs-test.txt
+printf 'version 10.1.2, 1.10.0.1 and 100.200.1.1 are not private, nor org.jsoup.internal or plan.lan_x\n' > docs-test.txt
 git add docs-test.txt
 git commit -q -m "add version numbers"
 expect_ok "version numbers pass the audit" "$here/public-audit.sh" HEAD

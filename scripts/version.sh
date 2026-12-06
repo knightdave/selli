@@ -2,13 +2,15 @@
 # Usage: version.sh <ref> <run number>
 # Prints the release version of a CI run as key=value lines for $GITHUB_ENV:
 #   SELLI_CHANNEL       stable for a vX.Y.Z tag, pre for main
-#   SELLI_RELEASE_TAG   vX.Y.Z, or pre-<run number> for main
+#   SELLI_RELEASE_TAG   vX.Y.Z, or v<versionName> for main
 #   SELLI_VERSION_NAME  X.Y.Z, or <next patch>-pre.<run number> for main
 #   SELLI_VERSION_CODE  11001 + <run number>
 # The versionCode stays above 11001, the code of the first Selli release
 # (2.3.0+fork.110.selli.1), and grows with every run of the workflow. For main the
 # name is the patch after the highest vX.Y.Z tag reachable from HEAD; with no such tag
-# it is 1.0.0. Needs the full history and the tags (checkout with fetch-depth: 0).
+# it is 3.0.0. Selli's own numbers start above 2.3.0 because Obtainium orders releases
+# by the X.Y.Z in their tags, and the first release is tagged 2.3.0+fork.110.selli.1.
+# Needs the full history and the tags (checkout with fetch-depth: 0).
 # Prints nothing on stdout when it fails.
 set -eu
 LC_ALL=C
@@ -41,10 +43,10 @@ case $ref in
             patch=${highest##*.}
             next=${highest%.*}.$((patch + 1))
         else
-            next=1.0.0
+            next=3.0.0
         fi
-        printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=pre-%s\nSELLI_VERSION_NAME=%s-pre.%s\nSELLI_VERSION_CODE=%s\n' \
-            "$run" "$next" "$run" "$code"
+        printf 'SELLI_CHANNEL=pre\nSELLI_RELEASE_TAG=v%s-pre.%s\nSELLI_VERSION_NAME=%s-pre.%s\nSELLI_VERSION_CODE=%s\n' \
+            "$next" "$run" "$next" "$run" "$code"
         ;;
     *)
         die "releases are built only for main and vX.Y.Z tags, not $ref"

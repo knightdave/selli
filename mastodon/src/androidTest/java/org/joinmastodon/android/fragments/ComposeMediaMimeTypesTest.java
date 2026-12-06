@@ -1,10 +1,5 @@
 package org.joinmastodon.android.fragments;
 
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.*;
 import static org.junit.Assume.assumeTrue;
 
@@ -155,7 +150,7 @@ public class ComposeMediaMimeTypesTest{
 	@Test
 	public void genericDeclarationFilePickerOffersMediaAndAttachesJpeg(){
 		ComposeFragment compose=share(GENERIC, null, null);
-		Intent picker=pick(compose, R.string.sk_attach_file, Intent.ACTION_GET_CONTENT, resultWith(jpeg));
+		Intent picker=pick(compose, R.id.file, Intent.ACTION_GET_CONTENT, resultWith(jpeg));
 		assertArrayEquals(DEFAULT_PICKER_TYPES, picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
 		awaitAttachmentCount(compose, 1);
 		awaitUploadFailed(compose, 0);
@@ -169,7 +164,7 @@ public class ComposeMediaMimeTypesTest{
 		ClipData clip=ClipData.newRawUri(null, jpeg);
 		clip.addItem(new ClipData.Item(png));
 		result.setClipData(clip);
-		Intent picker=pick(compose, R.string.add_media, MediaStore.ACTION_PICK_IMAGES, result);
+		Intent picker=pick(compose, R.id.media, MediaStore.ACTION_PICK_IMAGES, result);
 		assertNull(picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
 		awaitAttachmentCount(compose, 2);
 	}
@@ -177,7 +172,7 @@ public class ComposeMediaMimeTypesTest{
 	@Test
 	public void explicitListFilePickerOffersListAndRejectsMismatch(){
 		ComposeFragment compose=share(PNG_AND_MP4, null, null);
-		Intent picker=pick(compose, R.string.sk_attach_file, Intent.ACTION_GET_CONTENT, resultWith(jpeg));
+		Intent picker=pick(compose, R.id.file, Intent.ACTION_GET_CONTENT, resultWith(jpeg));
 		assertArrayEquals(new String[]{"image/png", "video/mp4"}, picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
 		assertEquals(0, attachmentCount(compose));
 	}
@@ -185,7 +180,7 @@ public class ComposeMediaMimeTypesTest{
 	@Test
 	public void emptyListFilePickerOffersMedia(){
 		ComposeFragment compose=share("[]", null, null);
-		Intent picker=pick(compose, R.string.sk_attach_file, Intent.ACTION_GET_CONTENT, resultWith(png));
+		Intent picker=pick(compose, R.id.file, Intent.ACTION_GET_CONTENT, resultWith(png));
 		assertArrayEquals(DEFAULT_PICKER_TYPES, picker.getStringArrayExtra(Intent.EXTRA_MIME_TYPES));
 		awaitAttachmentCount(compose, 1);
 	}
@@ -285,9 +280,10 @@ public class ComposeMediaMimeTypesTest{
 			}
 		};
 		instrumentation.addMonitor(pickerMonitor);
-		onView(withId(R.id.btn_media)).perform(click());
-		onView(withText(menuItem)).inRoot(isPlatformPopup()).perform(click());
-		// An intercepted start queues the result on the main thread before the click returns, so once the main thread
+		// Chooses the item of the real attach menu without tapping it: the composer opens the keyboard shortly
+		// after it appears, which moves the button and its popup under a tap aimed at them.
+		assertTrue(onMain(()->compose.attachPopup.getMenu().performIdentifierAction(menuItem, 0)));
+		// An intercepted start queues the result on the main thread before the action returns, so once the main thread
 		// is idle the composer has accepted or refused the file.
 		instrumentation.waitForIdleSync();
 		assertNotNull("the picker was not opened", started.get());

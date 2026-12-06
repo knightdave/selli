@@ -16,7 +16,7 @@ Every pull request, every push to `main` and every pushed `v*` tag runs the same
 
 - `scripts`: Gradle wrapper validation, shellcheck, the tests of the release scripts (`scripts/test/`) and the public audit (`scripts/public-audit.sh`: no home or Nix store paths, private, CGNAT or unique local addresses, private DNS suffixes, private keys or key files in the tree or in Selli's commit messages).
 - `build`: the JVM unit tests (`testDebugUnitTest`, `mastodon/src/test`), `assembleDebug` and `assembleRelease`, the APK identity check (`scripts/check-apk.sh`: package, OAuth scheme, no install permission or upstream update feed) and the signing guards against the debug key and a throwaway key.
-- `device`: `ThreadFragmentTest` on an API 33 emulator. `StoreScreenshotsGenerator` needs real accounts and is not run.
+- `device`: every instrumented test except those marked `@LargeTest`, on an API 33 emulator. `StoreScreenshotsGenerator`, the only `@LargeTest` class, needs real accounts and is not run.
 - `check`: passes only when all of the above pass. It is the required status for `main` and the gate of the release job.
 
 The jobs run in parallel and are meant to finish within 10 minutes.

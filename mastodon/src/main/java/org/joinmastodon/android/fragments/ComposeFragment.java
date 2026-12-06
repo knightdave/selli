@@ -137,6 +137,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import androidx.annotation.VisibleForTesting;
+
 import me.grishka.appkit.Nav;
 import me.grishka.appkit.api.Callback;
 import me.grishka.appkit.api.ErrorResponse;
@@ -184,6 +186,8 @@ public class ComposeFragment extends MastodonToolbarFragment implements OnBackPr
 
 	private Button publishButton, languageButton, scheduleTimeBtn;
 	private PopupMenu contentTypePopup, visibilityPopup, draftOptionsPopup;
+	@VisibleForTesting
+	PopupMenu attachPopup;
 	private ImageButton publishButtonRelocated, mediaBtn, pollBtn, emojiBtn, spoilerBtn, draftsBtn, scheduleDraftDismiss, contentTypeBtn;
 	private View sensitiveBtn;
 	private TextView replyText;
@@ -398,7 +402,7 @@ public class ComposeFragment extends MastodonToolbarFragment implements OnBackPr
 		sensitiveBtn=view.findViewById(R.id.sensitive_item);
 		replyText=view.findViewById(R.id.reply_text);
 
-		PopupMenu attachPopup = new PopupMenu(getContext(), mediaBtn);
+		attachPopup = new PopupMenu(getContext(), mediaBtn);
 		attachPopup.inflate(R.menu.attach);
 		if(UiUtils.isPhotoPickerAvailable())
 			attachPopup.getMenu().findItem(R.id.media).setVisible(true);

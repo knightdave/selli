@@ -7,8 +7,9 @@ published Selli release always carries its complete asset. A rerun of a run that
 already published verifies that release and changes nothing.
 
   --channel pre     main build: tag vX.Y.Z-pre.<run>, marked as a pre-release, never
-                    latest. Skipped when a published release already records a higher
-                    versionCode, so an older build never follows a newer one.
+                    latest. Skipped when a published release already records a
+                    versionCode as high or higher, so an older build never follows a
+                    newer one.
   --channel stable  vX.Y.Z tag build: the tag must already point at --commit; the
                     release is marked as the latest release. Refused when a published
                     release records a versionCode as high as this run's, or when a
@@ -183,6 +184,9 @@ def main():
         if higher:
             print(f'::notice::Skipping pre-release {args.tag}: {higher[0]["tag_name"]} already records '
                   f'versionCode {recorded_code(higher[0])}, this run has {args.version_code}.')
+            if existing is not None:
+                print(f'Removing the unpublished draft of {args.tag} (release id {existing["id"]}).')
+                gh('api', '-X', 'DELETE', f'repos/{args.repo}/releases/{existing["id"]}')
             return
         commit = tag_commit(args.repo, args.tag)
         if commit is not None and existing is None:

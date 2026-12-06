@@ -10,8 +10,9 @@
 # name is the patch after the highest vX.Y.Z tag reachable from HEAD; with no such tag
 # it is 3.0.0. Selli's own numbers start above 2.3.0 because Obtainium orders releases
 # by the X.Y.Z in their tags, and the first release is tagged 2.3.0+fork.110.selli.1.
-# Only Selli's tags count: tags on Moshidon's history (up to the commit Selli started
-# from) are ignored, among them Mastodon's and Moshidon's own vX.Y.Z tags.
+# Only Selli's tags count: tags up to the commit Selli started from, and tags outside
+# the history of HEAD, are ignored. The repository also carries Mastodon's, Megalodon's
+# and Moshidon's own vX.Y.Z tags, up to v2.13.1.
 # Needs the full history and the tags (checkout with fetch-depth: 0).
 # Prints nothing on stdout when it fails.
 set -eu

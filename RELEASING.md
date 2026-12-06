@@ -26,7 +26,7 @@ The jobs run in parallel and are meant to finish within 10 minutes.
 - versionCode is `11001 + N`, where `N` is the run number of `ci.yml`. It stays above `11001`, the code of the first Selli release, and grows with every run. Never rename `ci.yml`: a renamed workflow starts counting again at 1.
 - A push to `main` publishes a pre-release named `<next patch>-pre.N` with the tag `v<next patch>-pre.N`, where the next patch follows the highest `vX.Y.Z` tag reachable from the commit (`3.0.0-pre.N` before the first tag). Pre-releases are marked as such and never become the latest release, so Obtainium ignores them unless "Include prereleases" is turned on.
 - A pushed tag `vX.Y.Z` (no leading zeros) on a commit of `main` publishes a normal release with versionName `X.Y.Z`, marked as the latest release. This is what Obtainium installs.
-- Only Selli's tags count. The repository also carries Mastodon's and Moshidon's own tags (`v2.3.0` and older) on Moshidon's history; `version.sh` ignores every tag up to the commit Selli started from (`b6a4211`), and the release guard refuses a tag there.
+- Only Selli's tags count. The repository also carries Mastodon's, Megalodon's and Moshidon's own tags (`vX.Y.Z` up to `v2.13.1`), either on the history Selli started from or on upstream commits outside `main`. `version.sh` ignores every tag up to the commit Selli started from (`b6a4211`) and every tag outside the built commit's history; the release guard refuses a tag that is not on a Selli commit of `main`.
 - Selli's own numbers start at 3.0.0. Obtainium orders a repository's releases by the `X.Y.Z` in their tags, and the first Selli release is tagged `2.3.0+fork.110.selli.1`, so a lower number such as `v1.0.0` would never be offered. The release job refuses a `vX.Y.Z` that is not above every published normal release.
 - Tag and versionName carry the same version, so Obtainium's version detection matches the installed app. Obtainium compares only `X.Y.Z`: a pre-release `X.Y.Z-pre.N` and the later release `vX.Y.Z` look equal to it. Users who include pre-releases may be offered the older pre-release until the next push to `main`; the stable channel is not affected.
 
@@ -40,7 +40,7 @@ git tag -a v3.0.0 -m "Selli 3.0.0" <commit>
 git push origin v3.0.0
 ```
 
-The tag needs no signature. Push one release tag at a time, and not while a push run of `main` is still releasing: a tag run is refused when a published release already records a versionCode as high as its own, and then the next version tag is the way forward. A pushed release tag is never moved or deleted; a broken release is fixed by the next version.
+The tag needs no signature. Push one release tag at a time, not while a push run of `main` is still releasing, and merge nothing into `main` until the tag's release is published: a tag run is refused when a published release already records a versionCode as high as its own (a newer main run that published first), and then the next version tag is the way forward. A pushed release tag is never moved or deleted; a broken release is fixed by the next version.
 
 ## How a release is built
 
@@ -73,7 +73,7 @@ Building and signing are separate jobs because Gradle runs third-party build cod
 
 - A rerun of a run that already published verifies that release and changes nothing. A published release whose asset differs from the run's APK is left as it is and fails the run.
 - A draft of the same tag, left by an interrupted attempt, is deleted and made again. Drafts are never public.
-- A main run is skipped when a published release already records a higher versionCode, so an older build never follows a newer one. A tag run in that situation is refused instead (push the next version tag).
+- A main run is skipped when a published release already records a versionCode as high as its own or higher, so an older build never follows a newer one; a draft left by its earlier attempt is removed. A tag run in that situation is refused instead (push the next version tag).
 - A pre-release tag without a release or on another commit, two releases with one tag, or a release with two `versionCode` lines stop the run for inspection by hand.
 
 ## Local builds

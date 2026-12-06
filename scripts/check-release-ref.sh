@@ -4,7 +4,8 @@
 #   refs/heads/main, when <commit> is in the history of origin/main, and
 #   refs/tags/vX.Y.Z, when that tag (annotated or lightweight) points at <commit>,
 #   <commit> is in the history of origin/main and is a Selli commit, not part of
-#   Moshidon's history (which carries Mastodon's and Moshidon's own v tags).
+#   the history Selli started from. The repository also carries Mastodon's,
+#   Megalodon's and Moshidon's own v tags, on that history or outside main.
 # Any other ref is refused. Needs the full history (checkout with fetch-depth: 0).
 set -eu
 LC_ALL=C

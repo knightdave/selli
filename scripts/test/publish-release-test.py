@@ -171,6 +171,18 @@ class PublishReleaseTest(unittest.TestCase):
         self.assertIn('Skipping', result.stdout)
         self.assertEqual(self.published('v3.0.1-pre.19'), [])
 
+    def test_skipped_prerelease_removes_its_own_draft(self):
+        state = self.state()
+        state['releases'].append({'id': 98, 'tag_name': 'v3.0.1-pre.19', 'draft': True, 'prerelease': True,
+                                  'target_commitish': COMMIT, 'body': '', 'assets': []})
+        state['releases'].append({'id': 7, 'tag_name': 'v3.0.1-pre.21', 'draft': False, 'prerelease': True,
+                                  'target_commitish': OTHER, 'body': 'versionCode: 11022', 'assets': [self.asset()]})
+        self.write_state(state)
+        result = self.run_publish('pre', 'v3.0.1-pre.19', 11020)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Skipping', result.stdout)
+        self.assertEqual(self.published('v3.0.1-pre.19'), [])
+
     def test_equal_or_higher_code_fails_a_stable_run(self):
         state = self.state()
         state['releases'].append({'id': 7, 'tag_name': 'v3.0.1-pre.20', 'draft': False, 'prerelease': True,

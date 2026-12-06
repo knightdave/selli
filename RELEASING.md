@@ -107,5 +107,4 @@ The notification icon (`drawable*/ic_ntf_logo.*`) and the logo on the welcome sc
 
 ## Repository notes
 
-- `metadata/`, `img/`, `_config.yml` and `_layouts/` are upstream's store listing texts, badges and GitHub Pages files. They are kept as history and are not used to distribute Selli.
 - The Java namespace and packages stay `org.joinmastodon.android`; only the application ID differs.

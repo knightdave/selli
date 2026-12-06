@@ -14,7 +14,7 @@ The Gradle, AGP, SDK and library versions are the upstream ones; do not bump the
 - Every release must be signed with the same key: PKCS12 keystore `selli-release.p12`, alias `selli-release`, RSA 4096, valid until 2054-04-23.
 - Certificate SHA-256: `52a509a204ba4fb33821661a74336cee8ad71759085ecc89ce106b7dd3785cba`. `tools/sign-selli-apk.sh` pins this value and refuses to produce an APK signed by any other certificate.
 - The keystore and its password file `keystore.pass` live in a private directory outside this repository and outside any worktree. They are never committed, printed, logged or attached to a release. Never generate a replacement key or overwrite the existing one: Android and Obtainium refuse to upgrade an installed Selli signed by a different key.
-- Keep an encrypted backup of that directory off the build host.
+- A copy is stored as GitHub Actions secrets of `knightdave/selli`: `SELLI_KEYSTORE_BASE64` (the base64-encoded `selli-release.p12`), `SELLI_KEYSTORE_PASSWORD` (keystore and key password) and `SELLI_KEY_ALIAS`. GitHub secrets are write-only: they cannot be read back through the web UI or API, only used by a workflow run. No workflow uses them yet, and Actions is disabled on the fork.
 
 ## Version numbers
 

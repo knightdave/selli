@@ -130,7 +130,6 @@
 	<string name="theme_light">লাইট</string>
 	<string name="theme_dark">ডার্ক</string>
 	<string name="settings_notifications">নোটিফিকেশনগুলো</string>
-	<string name="settings_contribute">Mastodon-কে সাহায্য করুন</string>
 	<string name="new_post">নতুন পোস্ট</string>
 	<string name="button_reply">উত্তর দিন</string>
 	<string name="button_favorite">প্রিয়</string>

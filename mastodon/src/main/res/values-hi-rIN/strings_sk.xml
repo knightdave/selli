@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">मेगालोडॉन</string>
     <string name="sk_pinned_posts">पिन किया गया</string>
     <string name="sk_delete_and_redraft">हटाएं और पुनः ड्राफ्ट करें</string>
     <string name="sk_confirm_delete_and_redraft_title">हटाएं और पोस्ट को पुनः ड्राफ्ट करें</string>

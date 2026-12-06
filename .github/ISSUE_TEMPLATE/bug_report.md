@@ -1,40 +1,29 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Something in Selli does not work as it should
 title: ''
 labels: bug
 assignees: ''
 
 ---
 
-**Describe the bug**
+**Version and device**
 
-A clear and concise description of what the bug is.
+- Selli version (Settings > About):
+- Android version:
+- Device:
+- Installed with Obtainium: Yes / No
 
-**To reproduce**
+**Steps to reproduce**
 
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+1.
+2.
+3.
 
-**Does this happen in the official app?**
+**Expected behaviour**
 
-Does this issue also occur with the respective upstream release?
-> No / Yes
+**Actual behaviour**
 
-> In case it does, please consider filing an [upstream bug report](https://github.com/mastodon/mastodon-android/issues) instead.
-> If this bug is seriously impacting your usage or you think I might want to try to fix it for Moshidon, feel free to still create this issue!
+**Screenshots or crash log**
 
-**Screenshots and screen recordings**
-
-If applicable, add screenshots (and screen recordings, if possible) to help explain your problem.
-
-**Version**
-
-Moshidon version: [e.g. v1.1.4+fork.#]
-
-**Crash log**
-
-If you know your way around Android development tools, please consider attaching a crash log, if possible.
+Optional. Remove account names and other private details first.

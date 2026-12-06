@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Pinned</string>
     <string name="sk_delete_and_redraft">Delete and re-draft</string>
     <string name="sk_confirm_delete_and_redraft_title">Delete and re-draft Post</string>
@@ -26,7 +25,6 @@
     <string name="sk_settings_show_boosts">Show boosts</string>
     <string name="sk_settings_load_new_posts">Automatically load new posts</string>
     <string name="sk_settings_show_interaction_counts">Show interaction counts</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Mark media as sensitive</string>
     <string name="sk_user_post_notifications_on">Turned on post notifications for %s</string>
     <string name="sk_user_post_notifications_off">Turned off post notifications for %s</string>
@@ -35,8 +33,6 @@
     <string name="sk_bubble_timeline_info_banner">These are the most recent posts from the network curated by your instance admins.</string>
     <string name="sk_trending_posts_info_banner">These posts are currently gaining traction on the Fediverse.</string>
     <string name="sk_trending_links_info_banner">These news stories are getting talked about across the Fediverse.</string>
-    <string name="sk_update_available">Megalodon %s is ready to download.</string>
-    <string name="sk_update_ready">Megalodon %s is downloaded and ready to install.</string>
     <string name="sk_check_for_update">Check for update</string>
     <string name="sk_no_update_available">No update available</string>
     <string name="sk_list_timelines">Lists</string>
@@ -46,7 +42,6 @@
     <string name="sk_lists_with_user">Lists with %s</string>
     <string name="sk_settings_always_reveal_content_warnings">Always reveal content warnings</string>
     <string name="sk_settings_enable_marquee">Enable scrolling text in title bars</string>
-    <string name="sk_settings_contribute">Contribute to Megalodon</string>
     <string name="sk_settings_show_federated_timeline">Show federated timeline</string>
     <string name="sk_notification_type_status">Posts</string>
     <string name="sk_notification_type_posts">Post notifications</string>
@@ -69,9 +64,7 @@
     <string name="sk_clear_recent_languages">Clear recently used languages</string>
     <string name="sk_confirm_clear_recent_languages">Are you sure you want to clear your recently used languages?</string>
     <string name="sk_welcome_title">Welcome!</string>
-    <string name="sk_welcome_text">The shark salutes you! To get started, please enter your home instance’s domain name below.</string>
     <string name="sk_example_domain">example.social</string>
-    <string name="sk_app_username" translatable="false">\@megalodon</string>
     <string name="sk_settings_tabs_disable_swipe">Disable swiping between tabs</string>
     <string name="sk_settings_profile">Set up profile</string>
     <string name="sk_settings_posting">Posting preferences</string>
@@ -79,7 +72,6 @@
     <string name="sk_settings_auth">Security settings</string>
     <string name="sk_settings_rules">Rules</string>
     <string name="sk_settings_about">About the app</string>
-    <string name="sk_settings_donate">Donate</string>
     <string name="sk_delete_notification">Delete notification</string>
     <string name="sk_delete_notification_confirm_action">Delete notification</string>
     <string name="sk_delete_notification_confirm">Are you sure you want to delete this notification?</string>

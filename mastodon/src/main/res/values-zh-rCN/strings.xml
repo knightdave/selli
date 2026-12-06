@@ -178,11 +178,9 @@
 	<string name="settings_gif">播放动态头像和表情</string>
 	<string name="settings_custom_tabs">使用内置浏览器</string>
 	<string name="settings_notifications">通知</string>
-	<string name="settings_contribute">贡献给Mastodon</string>
 	<string name="settings_tos">使用条款</string>
 	<string name="settings_privacy_policy">隐私政策</string>
 	<string name="settings_clear_cache">清除媒体缓存</string>
-	<string name="settings_app_version">Mastodon for Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">媒体缓存已清除</string>
 	<string name="confirm_log_out">登出 %s？</string>
 	<string name="sensitive_content_explain">作者将此媒体内容标记为敏感。</string>
@@ -284,7 +282,7 @@
 	<string name="download_update">已下载(%s)</string>
 	<string name="install_update">安装</string>
 	<string name="privacy_policy_title">你的隐私</string>
-	<string name="privacy_policy_subtitle">尽管 Mastodon 客户端本身不采集任何数据，你注册的实例可能会有不同的隐私政策。\n\n如果你不同意 %s 的这些政策，请返回并选择其他实例。</string>
+	<string name="privacy_policy_subtitle">尽管 Selli 客户端本身不采集任何数据，你注册的实例可能会有不同的隐私政策。\n\n如果你不同意 %s 的这些政策，请返回并选择其他实例。</string>
 	<string name="i_agree">我同意</string>
 	<string name="empty_list">还没有内容</string>
 	<string name="instance_signup_closed">此实例不接受新注册。</string>
@@ -317,7 +315,6 @@
 	<string name="popular_on_mastodon">Mastodon上流行的</string>
 	<string name="follow_all">全部关注</string>
 	<string name="server_rules_disagree">不同意</string>
-	<string name="privacy_policy_explanation">长话短说：我们不会收集、处理任何信息。</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">不同意 %s 的隐私政策</string>
 	<string name="profile_bio">简介</string>

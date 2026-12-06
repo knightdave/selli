@@ -152,11 +152,9 @@
 	<string name="settings_gif">Reprodueix emojis i avatar animats</string>
 	<string name="settings_custom_tabs">Utilitza el navegador intern</string>
 	<string name="settings_notifications">Notificacions</string>
-	<string name="settings_contribute">Contribueix a Mastodon</string>
 	<string name="settings_tos">Condicions de servei</string>
 	<string name="settings_privacy_policy">Política de privadesa</string>
 	<string name="settings_clear_cache">Esborra la memòria cau multimèdia</string>
-	<string name="settings_app_version">Mastodon per a Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">S\'ha esborrat la memòria cau multimèdia</string>
 	<string name="more_options">Més opcions</string>
 	<string name="new_post">Nova publicació</string>

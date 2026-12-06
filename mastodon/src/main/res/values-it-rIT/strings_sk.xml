@@ -9,7 +9,6 @@
     <string name="sk_color_palette_blue">Blu</string>
     <string name="sk_color_palette_brown">Marrone</string>
     <string name="sk_color_palette_yellow">Giallo</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Fissati</string>
     <string name="sk_delete_and_redraft">Elimina e riscrivi</string>
     <string name="sk_user_post_notifications_on">Attivate notifiche per i post di %s</string>
@@ -32,18 +31,14 @@
     <string name="sk_settings_show_boosts">Mostra boost</string>
     <string name="sk_settings_load_new_posts">Carica automaticamente nuovi post</string>
     <string name="sk_settings_show_interaction_counts">Mostra conteggi interazioni</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Segnala media come sensibile</string>
     <string name="sk_federated_timeline">Federata</string>
     <string name="sk_federated_timeline_info_banner">Questi sono i post più recenti dalle persone nella tua federazione.</string>
-    <string name="sk_update_available">Megalodon %s è pronto per essere scaricato.</string>
-    <string name="sk_update_ready">Megalodon %s è scaricato e pronto ad essere installato.</string>
     <string name="sk_check_for_update">Verifica aggiornamenti</string>
     <string name="sk_no_update_available">Non ci sono aggiornamenti disponibili</string>
     <string name="sk_list_timelines">Liste</string>
     <string name="sk_settings_always_reveal_content_warnings">Apri sempre contenuti segnalati come sensibili</string>
     <string name="sk_lists_with_user">Liste con %s</string>
-    <string name="sk_settings_contribute">Contribuisci a Megalodon</string>
     <string name="sk_settings_show_federated_timeline">Mostra timeline federata</string>
     <string name="sk_settings_enable_marquee">Disabilita scorrimento titoli</string>
     <string name="sk_reject_follow_request">Rifiuta richiesta di seguirti</string>
@@ -57,7 +52,6 @@
     <string name="sk_welcome_title">Benvenuto!</string>
     <string name="sk_example_domain">example.social</string>
     <string name="sk_available_languages">Lingue disponibili</string>
-    <string name="sk_welcome_text">Lo squalo ti saluta! Per iniziare inserisci qui sotto l\'indirizzo dell\'istanza a cui sei iscritto.</string>
     <string name="sk_color_palette_material3">Sistema</string>
     <string name="sk_timeline_local">Locale</string>
     <string name="sk_timeline_federated">Federata</string>
@@ -73,7 +67,6 @@
     <string name="sk_settings_filters">Configura i filtri</string>
     <string name="sk_settings_rules">Regole</string>
     <string name="sk_settings_about">Informazioni sull\'app</string>
-    <string name="sk_settings_donate">Dona</string>
     <string name="sk_delete_notification_confirm_action">Elimina la notifica</string>
     <string name="sk_settings_enable_delete_notifications">Abilita la cancellazione delle notifiche</string>
     <string name="sk_settings_publish_button_text">Testo del pulsante Pubblica</string>

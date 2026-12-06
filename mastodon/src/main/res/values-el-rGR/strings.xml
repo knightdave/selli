@@ -191,11 +191,9 @@
 	<string name="settings_gif">Αναπαραγωγή κινούμενων άβαταρ και εμότζι</string>
 	<string name="settings_custom_tabs">Άνοιγμα συνδέσμων σε</string>
 	<string name="settings_notifications">Ειδοποιήσεις</string>
-	<string name="settings_contribute">Συνείσφερε στο Mastodon</string>
 	<string name="settings_tos">Όροι χρήσης</string>
 	<string name="settings_privacy_policy">Πολιτική απορρήτου</string>
 	<string name="settings_clear_cache">Εκκαθάριση προσωρινής μνήμης πολυμέσων</string>
-	<string name="settings_app_version">Mastodon για Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Η προσωρινή μνήμη πολυμέσων καθαρίστηκε</string>
 	<string name="confirm_log_out">Αποσύνδεση από %s;</string>
 	<string name="sensitive_content_explain">Ο συντάκτης επισήμανε αυτό το πολυμέσο ως ευαίσθητο.</string>
@@ -302,7 +300,7 @@
 	<string name="download_update">Λήψη (%s)</string>
 	<string name="install_update">Εγκατάσταση</string>
 	<string name="privacy_policy_title">Το απόρρητό σου</string>
-	<string name="privacy_policy_subtitle">Αν και η εφαρμογή Mastodon δεν συλλέγει δεδομένα, ο διακομιστής που εγγράφεσαι μπορεί να έχει διαφορετική πολιτική.\n\nΕάν διαφωνείς με την πολιτική του %s, μπορείς να επιστρέψεις και να επιλέξεις διαφορετικό διακομιστή.</string>
+	<string name="privacy_policy_subtitle">Αν και η εφαρμογή Selli δεν συλλέγει δεδομένα, ο διακομιστής που εγγράφεσαι μπορεί να έχει διαφορετική πολιτική.\n\nΕάν διαφωνείς με την πολιτική του %s, μπορείς να επιστρέψεις και να επιλέξεις διαφορετικό διακομιστή.</string>
 	<string name="i_agree">Συμφωνώ</string>
 	<string name="empty_list">Αυτή η λίστα είναι κενή</string>
 	<string name="instance_signup_closed">Αυτός ο διακομιστής δεν δέχεται νέες εγγραφές.</string>
@@ -332,7 +330,6 @@
 	<string name="profile_setup_subtitle">Μπορείς πάντα να το ολοκληρώσεις αργότερα στην καρτέλα Προφίλ.</string>
 	<string name="follow_all">Ακολούθησε όλους</string>
 	<string name="server_rules_disagree">Διαφωνώ</string>
-	<string name="privacy_policy_explanation">Σύνοψη: Δεν συλλέγουμε ή επεξεργαζόμαστε τίποτα.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Διαφωνώ με %s</string>
 	<string name="profile_bio">Βιογραφικό</string>

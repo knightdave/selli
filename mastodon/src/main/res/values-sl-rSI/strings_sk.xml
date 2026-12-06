@@ -12,7 +12,6 @@
     <string name="sk_mark_media_as_sensitive">Označite medij kot občutljiv</string>
     <string name="sk_federated_timeline">Federacija</string>
     <string name="sk_clear_recent_languages">Izbriši nazadnje uporabljene jezike</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Pripeto</string>
     <string name="sk_confirm_delete_and_redraft_title">Izbriši ter ponovno izdelaj objavo</string>
     <string name="sk_confirm_delete_and_redraft">Ali ste prepričani, da želite objavo izbrisati in jo ponovno izdelati\?</string>
@@ -20,14 +19,11 @@
     <string name="sk_confirm_unpin_post">Ali ste prepričani, da želite odpeti to objavo\?</string>
     <string name="sk_unpinning">Odpenjanje objave…</string>
     <string name="sk_settings_load_new_posts">Samodejno naloži nove objave</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_translate_post">Prevedi</string>
     <string name="sk_translated_using">Prevedeno z %s</string>
     <string name="sk_post_language">Jezik: %s</string>
     <string name="sk_available_languages">Razpoložljivi jeziki</string>
     <string name="sk_user_post_notifications_off">Onemogočena obvestila o objavah za %s</string>
-    <string name="sk_update_available">Megalodon %s je pripravljen za prenos.</string>
-    <string name="sk_update_ready">Megalodon %s je prenešen in je pripravljen za namestitev.</string>
     <string name="sk_check_for_update">Preveri, če so na voljo posodobitve</string>
     <string name="sk_no_update_available">Posodobitev ni na voljo</string>
     <string name="sk_list_timelines">Seznami</string>
@@ -47,7 +43,6 @@
     <string name="sk_federated_timeline_info_banner">To so najnovejše objave ljudi, ki so v tvoji federaciji.</string>
     <string name="sk_reject_follow_request">Zavrni prošnjo za sledenje</string>
     <string name="sk_settings_always_reveal_content_warnings">Vedno razkrij sporočila z občutljivo vsebino</string>
-    <string name="sk_settings_contribute">Prispevajte k Megalodonu</string>
     <string name="sk_notification_type_status">Objave</string>
     <string name="sk_settings_color_palette">Barvna paleta</string>
     <string name="sk_translate_show_original">Pokaži izvirnik</string>
@@ -62,13 +57,11 @@
     <string name="sk_settings_auth">Varnostne nastavitve</string>
     <string name="sk_settings_rules">Pravila</string>
     <string name="sk_settings_about">O aplikaciji</string>
-    <string name="sk_settings_donate">Doniraj</string>
     <string name="sk_delete_notification_confirm_action">Izbriši obvestilo</string>
     <string name="sk_settings_enable_delete_notifications">Omogoči brisanje obvestil</string>
     <string name="sk_clear_all_notifications_confirm_action">Izbriši vse</string>
     <string name="sk_quote_post">Objavite o tem</string>
     <string name="sk_open_with_account">Odpri z drugim računom</string>
-    <string name="sk_welcome_text">Pozdravlja vas morski pes! Za začetek spodaj vnesite ime domene vaše domače instance.</string>
     <string name="sk_settings_tabs_disable_swipe">Onemogoči drsenje med zavihki</string>
     <string name="sk_delete_notification">Izbriši obvestilo</string>
     <string name="sk_delete_notification_confirm">Ali ste prepričani, da želite izbrisati to obvestilo\?</string>

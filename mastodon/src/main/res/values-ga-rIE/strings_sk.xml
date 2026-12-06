@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Pinned</string>
     <string name="sk_delete_and_redraft">Scrios agus athdhréachtú</string>
     <string name="sk_confirm_delete_and_redraft_title">Scrios agus athdhréachtaigh Post</string>
@@ -21,12 +20,10 @@
     <string name="sk_bubble_timeline_info_banner">Is iad seo na poist is déanaí ón líonra coimeádaithe ag do admins shampla.</string>
     <string name="sk_trending_posts_info_banner">Tá na poist seo ag tarraingt ar an Fediverse faoi láthair.</string>
     <string name="sk_trending_links_info_banner">Tá na scéalta nuachta seo ag caint faoi ar fud na Fediverse.</string>
-    <string name="sk_update_available">Tá Megalodon %s réidh le híoslódáil.</string>
     <string name="sk_reject_follow_request">Diúltaigh don iarratas seo a leanas</string>
     <string name="sk_lists_with_user">Liostaí le %s</string>
     <string name="sk_settings_always_reveal_content_warnings">Nocht rabhaidh inneachair i gcónaí</string>
     <string name="sk_settings_enable_marquee">Cumasaigh téacs scrollaithe i mbarra teidil</string>
-    <string name="sk_settings_contribute">Cur le Megalodon</string>
     <string name="sk_settings_color_palette_default">Réamhshocrú (%s)</string>
     <string name="sk_color_palette_purple">Corcra</string>
     <string name="sk_color_palette_brown">Donn</string>
@@ -39,7 +36,6 @@
     <string name="sk_settings_auth">Socruithe slándála</string>
     <string name="sk_settings_rules">Rialacha</string>
     <string name="sk_settings_about">Maidir leis an aip</string>
-    <string name="sk_settings_donate">Deonaigh</string>
     <string name="sk_delete_notification_confirm_action">Scrios fógra</string>
     <string name="sk_delete_notification_confirm">An bhfuil tú cinnte go bhfuil fonn ort an fógra seo a scriosadh?</string>
     <string name="sk_clear_all_notifications">Glan gach fógra</string>
@@ -216,10 +212,8 @@
     <string name="sk_settings_show_boosts">Taispeáin teanndáileoga</string>
     <string name="sk_settings_load_new_posts">Luchtaigh poist nua go huathoibríoch</string>
     <string name="sk_settings_show_interaction_counts">Taispeáin comhaireamh idirghníomhaíochta</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_user_post_notifications_on">Casta air fógraí poist le haghaidh %s</string>
     <string name="sk_user_post_notifications_off">Múch fógraí poist le haghaidh %s</string>
-    <string name="sk_update_ready">Tá Megalodon %s íoslódáilte agus réidh le suiteáil.</string>
     <string name="sk_check_for_update">Seiceáil le haghaidh nuashonrú</string>
     <string name="sk_no_update_available">Níl aon nuashonrú ar fáil</string>
     <string name="sk_list_timelines">Liostaí</string>
@@ -247,7 +241,6 @@
     <string name="sk_color_palette_yellow">Buí</string>
     <string name="sk_confirm_clear_recent_languages">An bhfuil tú cinnte go bhfuil fonn ort do theangacha a úsáideadh le déanaí a ghlanadh?</string>
     <string name="sk_welcome_title">Fáilte!</string>
-    <string name="sk_welcome_text">Salutes an siorc tú! Chun tús a chur leis, cuir isteach ainm fearainn do shampla baile thíos.</string>
     <string name="sk_settings_tabs_disable_swipe">Díchumasaigh svaidhpeáil idir cluaisíní</string>
     <string name="sk_settings_profile">Cumraigh próifíl</string>
     <string name="sk_settings_posting">Sainroghanna postála</string>

@@ -10,7 +10,6 @@
     <string name="sk_settings_show_replies">Dangos atebion</string>
     <string name="sk_list_timelines">Rhestri</string>
     <string name="sk_settings_always_reveal_content_warnings">Datguddio rhybuddion cynnwys bob tro</string>
-    <string name="sk_settings_contribute">Cyfrannu at Megalodon</string>
     <string name="sk_notification_type_status">Negeseuon</string>
     <string name="sk_color_palette_material3">System</string>
     <string name="sk_color_palette_pink">Pinc</string>
@@ -19,13 +18,9 @@
     <string name="sk_color_palette_blue">Glas</string>
     <string name="sk_color_palette_brown">Brown</string>
     <string name="sk_color_palette_red">Coch</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_confirm_pin_post">Hoffech chi binio\'r neges hon i\'ch proffil\?</string>
     <string name="sk_visibility_unlisted">Heb ei restru</string>
     <string name="sk_settings_load_new_posts">Llwytho negeseuon newydd yn ddiofyn</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
-    <string name="sk_update_available">Mae Megalodon %s yn barod i\'w lawrlwytho.</string>
-    <string name="sk_update_ready">Mae Megalodon %s wedi ei lawrlwytho ac yn barod i\'w osod.</string>
     <string name="sk_color_palette_yellow">Melyn</string>
     <string name="sk_translate_post">Cyfieithu</string>
     <string name="sk_translate_show_original">Dangos y gwreiddiol</string>
@@ -43,7 +38,6 @@
     <string name="sk_settings_tabs_disable_swipe">Analluogi llusgo rhwng tabiau</string>
     <string name="sk_settings_posting">Dewisiadau postio</string>
     <string name="sk_settings_rules">Rheolau</string>
-    <string name="sk_settings_donate">Rhoddi</string>
     <string name="sk_settings_publish_button_text">Testun y botwm cyhoeddi</string>
     <string name="sk_settings_translation_availability_note_unavailable">Nid yw\'n ymddangos bod %s yn cefnogi cyfieithu.</string>
     <string name="sk_hashtags_you_follow">Hashnodau rydych chi\'n eu dilyn</string>
@@ -77,7 +71,6 @@
     <string name="sk_settings_enable_marquee">Analluogi testun sgrolio mewn bariau teitl</string>
     <string name="sk_settings_show_federated_timeline">Dangos ffrwd ffederasiwn</string>
     <string name="sk_translated_using">Wedi\'i gyfieithu gyda %s</string>
-    <string name="sk_welcome_text">Cyfarchion o\'r siarc! I ddechrau, rhowch enw eich parth gartrefol isod.</string>
     <string name="sk_example_domain">example.social</string>
     <string name="sk_settings_profile">Creu proffil</string>
     <string name="sk_settings_filters">Ffurfweddu hidlyddion</string>

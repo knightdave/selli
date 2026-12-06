@@ -12,9 +12,7 @@
     <string name="sk_clear_recent_languages">Fjern nyleg brukte språk</string>
     <string name="sk_confirm_clear_recent_languages">Er du sikker på at du vil fjerne nyleg brukte språk\?</string>
     <string name="sk_welcome_title">Velkomen!</string>
-    <string name="sk_welcome_text">Haien seier hei! For å starte, skriv inn domenenamnet til din heime-instans nedanfor.</string>
     <string name="sk_example_domain">eksempel.social</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_pinned_posts">Festa</string>
     <string name="sk_translate_post">Omset</string>
     <string name="sk_post_language">Språk: %s</string>
@@ -32,13 +30,11 @@
     <string name="sk_settings_show_boosts">Vis framhevingar</string>
     <string name="sk_settings_load_new_posts">Last nye innlegg automatisk</string>
     <string name="sk_settings_show_interaction_counts">Vis interaksjonsteljar</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_mark_media_as_sensitive">Merk media som ømtolig</string>
     <string name="sk_user_post_notifications_on">Aktiviert varsling av innlegg frå %s</string>
     <string name="sk_user_post_notifications_off">Deaktivert varsling av innlegg frå %s</string>
     <string name="sk_federated_timeline">Fødererasjon</string>
     <string name="sk_bubble_timeline_info_banner">Dette er dei seinaste innlegga frå nettverket kuratert av dine lokale administratorar.</string>
-    <string name="sk_update_available">Megalodon %s er klar for nedlasting.</string>
     <string name="sk_check_for_update">Sjekk for oppdatering</string>
     <string name="sk_no_update_available">Ingen tilgjengelege oppdateringar</string>
     <string name="sk_list_timelines">Lister</string>
@@ -48,7 +44,6 @@
     <string name="sk_lists_with_user">Lister med %s</string>
     <string name="sk_settings_always_reveal_content_warnings">Ignorer åtvaringar om ømtoleg innhald</string>
     <string name="sk_settings_enable_marquee">Aktiver rullande tekst i tittelrader</string>
-    <string name="sk_settings_contribute">Bidra til Megalodon</string>
     <string name="sk_notification_type_status">Innlegg</string>
     <string name="sk_notification_type_posts">Innleggsvarsel</string>
     <string name="sk_settings_color_palette">Fargepalett</string>
@@ -65,7 +60,6 @@
     <string name="sk_image_description">Bildeforklaring</string>
     <string name="sk_settings_continues_playback_summary">Lat allereie spelande media halde fram med å spele under den nye avspelinga</string>
     <string name="sk_federated_timeline_info_banner">Dette er dei seinaste innlegga av folk i føderasjonen din.</string>
-    <string name="sk_update_ready">Megalodon %s er lasta ned og kan no installerast.</string>
     <string name="sk_settings_show_federated_timeline">Vis føderert tidsline</string>
     <string name="sk_translate_show_original">Vis original</string>
     <string name="sk_settings_tabs_disable_swipe">Slå av sveiping mellom faner</string>
@@ -76,7 +70,6 @@
     <string name="sk_settings_rules">Reglar</string>
     <string name="sk_settings_about">Om appen</string>
     <string name="sk_delete_notification_confirm_action">Slett varsling</string>
-    <string name="sk_settings_donate">Doner</string>
     <string name="sk_delete_notification">Slett varsling</string>
     <string name="sk_settings_emoji_reactions_in_lists">Vis emoji-reaksjonar i tidslinjer</string>
     <string name="sk_settings_emoji_reactions_in_lists_explanation">Styrer om emoji-reaksjonar skal visast i tidslinjer. Dersom denne innstillinga er av, vil emoji-reaksjonar kun bli viste når ein ser på ein tråd.</string>

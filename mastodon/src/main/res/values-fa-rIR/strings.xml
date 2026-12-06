@@ -191,11 +191,9 @@
 	<string name="settings_gif">پخش ایموجی و آواتار های متحرک</string>
 	<string name="settings_custom_tabs">استفاده از مرورگر درون برنامه‌ای</string>
 	<string name="settings_notifications">آگاهی‌ها</string>
-	<string name="settings_contribute">کمک به ماستودون</string>
 	<string name="settings_tos">شرایط استفاده از خدمات</string>
 	<string name="settings_privacy_policy">سیاست محرمانگی</string>
 	<string name="settings_clear_cache">پاک‌سازی انباره محتوا</string>
-	<string name="settings_app_version">ماستودون برای اندروید v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">انباره محتوا پاک‌سازی شد</string>
 	<string name="confirm_log_out">خروج از %s؟</string>
 	<string name="sensitive_content_explain">نویسنده این رسانه را حساس علامت‌زده است.</string>
@@ -304,7 +302,7 @@
 	<string name="download_update">بارگیری (%s)</string>
 	<string name="install_update">نصب</string>
 	<string name="privacy_policy_title">حریم خصوصی شما</string>
-	<string name="privacy_policy_subtitle">اگرچه برنامه ماستودون هیچ داده ای را جمع‌آوری نمی کند، کارسازی که از طریق آن ثبت نام می کنید ممکن است خط مشی متفاوتی داشته باشد.\n\nاگر با خط مشی %s موافق نیستید، می توانید به عقب برگردید و سرور دیگری را انتخاب کنید.</string>
+	<string name="privacy_policy_subtitle">اگرچه برنامه Selli هیچ داده ای را جمع‌آوری نمی کند، کارسازی که از طریق آن ثبت نام می کنید ممکن است خط مشی متفاوتی داشته باشد.\n\nاگر با خط مشی %s موافق نیستید، می توانید به عقب برگردید و سرور دیگری را انتخاب کنید.</string>
 	<string name="i_agree">موافقم</string>
 	<string name="empty_list">این سیاهه خالی است</string>
 	<string name="instance_signup_closed">این کارساز ثبت نام های جدید را نمی پذیرد.</string>
@@ -337,7 +335,6 @@
 	<string name="popular_on_mastodon">محبوب در ماستودون</string>
 	<string name="follow_all">پی‌گیری همه</string>
 	<string name="server_rules_disagree">مخالفم</string>
-	<string name="privacy_policy_explanation">TL;DR: ما چیزی را جمع‌آوری یا پردازش نمی‌کنیم.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">با %s مخالفم</string>
 	<string name="profile_bio">دربارهٔ شما</string>

@@ -36,6 +36,7 @@
 		android:supportsRtl="true"
 		android:localeConfig="@xml/locales_config"
 		android:icon="@mipmap/ic_launcher"
+		android:roundIcon="@mipmap/ic_launcher_round"
 		android:theme="@style/Theme.Mastodon.AutoLightDark"
 		android:windowSoftInputMode="adjustPan"
 		android:largeHeap="true">

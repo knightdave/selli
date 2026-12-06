@@ -65,7 +65,6 @@
     <string name="sk_unfinished_attachments_message">Vài tệp tin đính kèm chưa được tải lên xong.</string>
     <string name="sk_advanced_options_hide">Ẩn cài đặt nâng cao</string>
     <string name="sk_settings_reduce_motion">Giảm chuyển động trong hiệu ứng</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_translated_using">Được dịch bằng %s</string>
     <string name="sk_delete_and_redraft">Xóa và soạn lại</string>
     <string name="sk_available_languages">Các ngôn ngữ khả dụng</string>
@@ -73,7 +72,6 @@
     <string name="sk_confirm_delete_and_redraft_title">Xóa và soạn lại bài đăng</string>
     <string name="sk_image_description">Miêu tả hình ảnh</string>
     <string name="sk_welcome_title">Chào mừng!</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_settings_color_palette">Bảng màu</string>
     <string name="sk_delete_notification">Xóa thông báo</string>
     <string name="sk_delete_notification_confirm">Bạn có chắc chắn muốn xóa thông báo này chứ\?</string>
@@ -146,12 +144,9 @@
     <string name="sk_icon_news">Tin tức</string>
     <string name="sk_collapse">Thu lại</string>
     <string name="sk_settings_collapse_long_posts">Thu gọn mọi bài đăng dài</string>
-    <string name="sk_update_available">Megalodon %s đã sẵn sàng để tải.</string>
-    <string name="sk_update_ready">Megalodon %s đã tải xong và sẵn sàng cài đặt.</string>
     <string name="sk_check_for_update">Kiểm tra cập nhật</string>
     <string name="sk_settings_always_reveal_content_warnings">Luôn hiện cảnh báo nội dung</string>
     <string name="sk_disable_marquee">Tắt văn bản cuộn trong thanh tiêu đề</string>
-    <string name="sk_settings_contribute">Đóng góp vào Megalodon</string>
     <string name="sk_no_update_available">Không có bản cập nhật</string>
     <string name="sk_list_timelines">Danh sách</string>
     <string name="sk_follow_requests">Yêu cầu theo dõi</string>
@@ -167,7 +162,6 @@
     <string name="sk_settings_auth">Cài đặt Bảo mật</string>
     <string name="sk_settings_rules">Quy tắc</string>
     <string name="sk_settings_about">Giới thiệu ứng dụng</string>
-    <string name="sk_settings_donate">Quyên góp</string>
     <string name="sk_copy_link_to_post">Sao chép đường dẫn đến bài đăng</string>
     <string name="sk_open_with_account">Mở bằng tài khoản khác</string>
     <string name="sk_resource_not_found">Không tìm thấy nguồn</string>

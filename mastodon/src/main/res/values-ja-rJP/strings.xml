@@ -178,11 +178,9 @@
 	<string name="settings_gif">アニメーションアイコンと絵文字を再生</string>
 	<string name="settings_custom_tabs">リンクを開く</string>
 	<string name="settings_notifications">通知</string>
-	<string name="settings_contribute">Mastodon に貢献</string>
 	<string name="settings_tos">利用規約</string>
 	<string name="settings_privacy_policy">プライバシーポリシー</string>
 	<string name="settings_clear_cache">メディアキャッシュをクリア</string>
-	<string name="settings_app_version">Mastodon for Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">メディアキャッシュを削除しました</string>
 	<string name="confirm_log_out">%s をログアウトしますか？</string>
 	<string name="sensitive_content_explain">投稿者が閲覧注意に設定しました。</string>
@@ -283,7 +281,7 @@
 	<string name="download_update">ダウンロード (%s)</string>
 	<string name="install_update">インストール</string>
 	<string name="privacy_policy_title">プライバシーポリシー</string>
-	<string name="privacy_policy_subtitle">Mastodon アプリはいかなるデータも収集しません。一方で、登録するサーバーはそれぞれが異なるポリシーを掲げていることがあります。\n\nもし %s のポリシーに同意できない場合は、戻って別のサーバーを選択できます。</string>
+	<string name="privacy_policy_subtitle">Selli アプリはいかなるデータも収集しません。一方で、登録するサーバーはそれぞれが異なるポリシーを掲げていることがあります。\n\nもし %s のポリシーに同意できない場合は、戻って別のサーバーを選択できます。</string>
 	<string name="i_agree">同意する</string>
 	<string name="empty_list">このリストは空です。</string>
 	<string name="instance_signup_closed">このサーバーは新規登録を受け付けていません。</string>
@@ -313,7 +311,6 @@
 	<string name="profile_setup_subtitle">プロフィール画面であとから設定することもできます。</string>
 	<string name="follow_all">すべてフォロー</string>
 	<string name="server_rules_disagree">同意しない</string>
-	<string name="privacy_policy_explanation">TL;DR: 私たちはいかなる情報も収集・処理しません。</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">%s のポリシーに同意しない</string>
 	<string name="profile_bio">自己紹介</string>

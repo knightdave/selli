@@ -24,14 +24,23 @@
       sdk = "${android.androidsdk}/libexec/android-sdk";
     in
     {
-      devShells.${system}.default = pkgs.mkShell {
-        packages = [ pkgs.jdk17 android.androidsdk ];
-        JAVA_HOME = pkgs.jdk17.home;
-        ANDROID_HOME = sdk;
-        ANDROID_SDK_ROOT = sdk;
-        SELLI_BUILD_TOOLS = "${sdk}/build-tools/${buildToolsVersion}";
-        # The aapt2 that AGP downloads from Maven is dynamically linked and does not run on NixOS.
-        GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdk}/build-tools/${buildToolsVersion}/aapt2";
+      devShells.${system} = {
+        default = pkgs.mkShell {
+          packages = [ pkgs.jdk17 android.androidsdk ];
+          JAVA_HOME = pkgs.jdk17.home;
+          ANDROID_HOME = sdk;
+          ANDROID_SDK_ROOT = sdk;
+          SELLI_BUILD_TOOLS = "${sdk}/build-tools/${buildToolsVersion}";
+          # The aapt2 that AGP downloads from Maven is dynamically linked and does not run on NixOS.
+          GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdk}/build-tools/${buildToolsVersion}/aapt2";
+        };
+        # Tools of scripts/make-launcher-icon.py, which generates the launcher icon resources.
+        icon = pkgs.mkShell {
+          packages = [
+            (pkgs.python3.withPackages (p: [ p.numpy p.pillow p.scipy ]))
+            pkgs.potrace
+          ];
+        };
       };
     };
 }

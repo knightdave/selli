@@ -187,11 +187,9 @@
 	<string name="settings_gif">Spela animerade avatarer och emojis</string>
 	<string name="settings_custom_tabs">Använd webbläsaren i appen</string>
 	<string name="settings_notifications">Aviseringar</string>
-	<string name="settings_contribute">Bidra till Mastodon</string>
 	<string name="settings_tos">Användarvillkor</string>
 	<string name="settings_privacy_policy">Integritetspolicy</string>
 	<string name="settings_clear_cache">Rensa mediacache</string>
-	<string name="settings_app_version">Mastodon för Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Mediacache rensad</string>
 	<string name="confirm_log_out">Logga ut från %s?</string>
 	<string name="sensitive_content_explain">Författaren markerade detta medium som känsligt.</string>
@@ -296,7 +294,7 @@
 	<string name="download_update">Ladda ner (%s)</string>
 	<string name="install_update">Installera</string>
 	<string name="privacy_policy_title">Din integritet</string>
-	<string name="privacy_policy_subtitle">Även om Mastodon-appen inte samlar in några data, kan servern du registrerar dig genom ha en annan policy.\n\nOm du inte håller med policyn för %skan du gå tillbaka och välja en annan server.</string>
+	<string name="privacy_policy_subtitle">Även om Selli-appen inte samlar in några data, kan servern du registrerar dig genom ha en annan policy.\n\nOm du inte håller med policyn för %skan du gå tillbaka och välja en annan server.</string>
 	<string name="i_agree">Jag godkänner</string>
 	<string name="empty_list">Den här listan är tom</string>
 	<string name="instance_signup_closed">Denna server accepterar inte nyregistreringar.</string>
@@ -329,7 +327,6 @@
 	<string name="popular_on_mastodon">Populärt på Mastodon</string>
 	<string name="follow_all">Följ alla</string>
 	<string name="server_rules_disagree">Instämmer inte alls</string>
-	<string name="privacy_policy_explanation">TL;DR: Vi samlar inte in eller bearbetar något.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Håller inte med %s</string>
 	<string name="profile_bio">Biografi</string>

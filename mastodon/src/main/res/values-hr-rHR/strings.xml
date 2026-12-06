@@ -153,11 +153,9 @@
 	<string name="settings_gif">Animiraj avatare i emotikone</string>
 	<string name="settings_custom_tabs">Koristi interni preglednik</string>
 	<string name="settings_notifications">Obavijesti</string>
-	<string name="settings_contribute">Doprinesi Mastodonu</string>
 	<string name="settings_tos">Uvjeti pružanja usluga</string>
 	<string name="settings_privacy_policy">Politika privatnosti</string>
 	<string name="settings_clear_cache">Izbrišite predmemoriju medija</string>
-	<string name="settings_app_version">Mastodon za Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Medijska predmemorija je očišćena</string>
 	<string name="more_options">Više opcija</string>
 	<string name="new_post">Nova objava</string>

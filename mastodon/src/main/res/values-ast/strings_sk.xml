@@ -39,7 +39,6 @@
     <string name="sk_settings_reply_visibility_self">Respuestes pa mi</string>
     <string name="sk_settings_load_new_posts">Cargar artículos nuevos automáticamente</string>
     <string name="sk_settings_show_interaction_counts">Amosar la cuenta d\'interaiciones</string>
-    <string name="sk_settings_app_version">Megalodon v%1$s (%2$d)</string>
     <string name="sk_visibility_unlisted">Non llistáu</string>
     <string name="sk_settings_show_boosts">Amosar impulsos</string>
     <string name="sk_unpin_post">Desapegar del perfil</string>
@@ -50,8 +49,6 @@
     <string name="sk_user_post_notifications_off">Desactivaes les notificaciones d\'artículos pa %s</string>
     <string name="sk_federated_timeline">Federación</string>
     <string name="sk_trending_posts_info_banner">Estos artículos tan ganando tracción nel Fediversu.</string>
-    <string name="sk_update_available">Megalodon %s ta llistu pa descargar.</string>
-    <string name="sk_update_ready">Megalodon %s ta descargáu y llistu pa instalar.</string>
     <string name="sk_check_for_update">Buscar actualizaciones</string>
     <string name="sk_no_update_available">Nun hai actualizaciones disponibles</string>
     <string name="sk_accept_follow_request">Aceptar solicitúes de siguimientu</string>
@@ -75,7 +72,6 @@
     <string name="sk_language_name">%1$s (%2$s)</string>
     <string name="sk_clear_recent_languages">Desaniciar llingües usaes apocayá</string>
     <string name="sk_welcome_title">¡Bienveníu!</string>
-    <string name="sk_welcome_text">¡El tiburón te saluda! Pa entamar, introduz el nome del dominiu de la to instancia embaxo.</string>
     <string name="sk_example_domain">exemplu.social</string>
     <string name="sk_settings_posting">Preferencies d\'espublizamientu</string>
     <string name="sk_settings_filters">Configurar filtros</string>
@@ -83,7 +79,6 @@
     <string name="sk_settings_rules">Regles</string>
     <string name="sk_settings_profile">Configurar el perfil</string>
     <string name="sk_delete_notification_confirm_action">Desaniciar l\'avisu</string>
-    <string name="sk_settings_donate">Donar</string>
     <string name="sk_settings_translation_availability_note_available">¡%s almite traducción!</string>
     <string name="sk_settings_translation_availability_note_unavailable">%s paez que nun almite traducción.</string>
     <string name="sk_undo_reblog">Desfaer impulsu</string>
@@ -294,7 +289,6 @@
     <string name="sk_poll_hide_results">Ancultar resultaos</string>
     <string name="sk_open_post_preview">Vista previa del artículu</string>
     <string name="sk_post_preview">Vista previa</string>
-    <string name="sk_app_name">Megalodon</string>
     <string name="sk_confirm_delete_and_redraft">¿De xuru que quies desaniciar y reeditar esti artículu?</string>
     <string name="sk_confirm_pin_post_title">Fixar l\'artículu nel perfil</string>
     <string name="sk_color_palette_blue">Azul</string>

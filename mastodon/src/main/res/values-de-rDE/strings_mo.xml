@@ -12,9 +12,6 @@
     <string name="mo_personal_note">Notiz zu diesem Profil hinzufügen</string>
     <string name="mo_personal_note_confirm">Änderungen der Notiz bestätigen</string>
     <string name="mo_personal_note_update_failed">Speichern der Notiz ist fehlgeschlagen</string>
-    <string name="mo_settings_contribute">Zu Moshidon beitragen</string>
-    <string name="mo_update_available">Moshidon %s ist bereit zum herunterladen.</string>
-    <string name="mo_update_ready">Moshidon %s ist heruntergeladen und bereit zur Installation.</string>
     <string name="mo_no_image_desc_title">Keine Bildbeschreibung</string>
     <string name="mo_no_image_desc">Die enthaltenen Bilder haben keine Beschreibung. Bitte füge eine Beschreibung hinzu, damit auch sehbehinderte Personen teilnehmen können.</string>
     <string name="mo_emoji_recent">Kürzlich verwendet</string>

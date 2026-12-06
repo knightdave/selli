@@ -217,11 +217,9 @@
 	<string name="settings_gif">Predvajaj animirane avatarje in emotikone</string>
 	<string name="settings_custom_tabs">Odpri povezave v</string>
 	<string name="settings_notifications">Obvestila</string>
-	<string name="settings_contribute">Prispevajte Mastodonu</string>
 	<string name="settings_tos">Pogoji uporabe</string>
 	<string name="settings_privacy_policy">Pravilnik o zasebnosti</string>
 	<string name="settings_clear_cache">Počisti medijski predpomnilnik</string>
-	<string name="settings_app_version">Mastodon za Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Predpomnilnik medijev počiščen</string>
 	<string name="confirm_log_out">Ali se želite odjaviti iz %s?</string>
 	<string name="sensitive_content_explain">Avtor je to vsebino označil kot občutljivo.</string>
@@ -340,7 +338,7 @@
 	<string name="download_update">Prenesi (%s)</string>
 	<string name="install_update">Namesti</string>
 	<string name="privacy_policy_title">Vaša zasebnost</string>
-	<string name="privacy_policy_subtitle">Čeprav program Mastodon ne zbira nobenih podatkov, ima lahko strežnik, prek katerega se prijavite, drugačno pravila glede zasebnosti.\n\nČe se s pravili za %s ne strinjate, se lahko vrnete in izberete drug strežnik.</string>
+	<string name="privacy_policy_subtitle">Čeprav program Selli ne zbira nobenih podatkov, ima lahko strežnik, prek katerega se prijavite, drugačno pravila glede zasebnosti.\n\nČe se s pravili za %s ne strinjate, se lahko vrnete in izberete drug strežnik.</string>
 	<string name="i_agree">Strinjam se</string>
 	<string name="empty_list">Ta seznam je prazen</string>
 	<string name="instance_signup_closed">Ta strežnik ne sprejema novih registracij.</string>
@@ -370,7 +368,6 @@
 	<string name="profile_setup_subtitle">To lahko vedno izpolnite kasneje na zavihku Profil.</string>
 	<string name="follow_all">Sledi vsem</string>
 	<string name="server_rules_disagree">Ne strinjam se</string>
-	<string name="privacy_policy_explanation">TL;DR: Ne zbiramo ali obdelujemo nobenih podatkov.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Ne strinjam se s/z %s</string>
 	<string name="profile_bio">Biografija</string>

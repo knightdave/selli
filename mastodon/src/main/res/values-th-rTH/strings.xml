@@ -178,11 +178,9 @@
 	<string name="settings_gif">เล่นภาพประจำตัวและอีโมจิแบบเคลื่อนไหว</string>
 	<string name="settings_custom_tabs">เปิดลิงก์ใน</string>
 	<string name="settings_notifications">การแจ้งเตือน</string>
-	<string name="settings_contribute">มีส่วนร่วมกับ Mastodon</string>
 	<string name="settings_tos">เงื่อนไขการให้บริการ</string>
 	<string name="settings_privacy_policy">นโยบายความเป็นส่วนตัว</string>
 	<string name="settings_clear_cache">ล้างแคชสื่อ</string>
-	<string name="settings_app_version">Mastodon สำหรับ Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">ล้างแคชสื่อแล้ว</string>
 	<string name="confirm_log_out">ออกจากระบบ %s?</string>
 	<string name="sensitive_content_explain">ผู้สร้างได้ทำเครื่องหมายสื่อนี้ว่าละเอียดอ่อน</string>
@@ -283,7 +281,7 @@
 	<string name="download_update">ดาวน์โหลด (%s)</string>
 	<string name="install_update">ติดตั้ง</string>
 	<string name="privacy_policy_title">ความเป็นส่วนตัวของคุณ</string>
-	<string name="privacy_policy_subtitle">แม้ว่าแอป Mastodon ไม่เก็บรวบรวมข้อมูลใด ๆ เซิร์ฟเวอร์ที่คุณลงทะเบียนผ่านอาจมีนโยบายที่แตกต่างกัน\n\nหากคุณไม่เห็นด้วยกับนโยบายสำหรับ %s คุณสามารถย้อนกลับและเลือกเซิร์ฟเวอร์อื่น</string>
+	<string name="privacy_policy_subtitle">แม้ว่าแอป Selli ไม่เก็บรวบรวมข้อมูลใด ๆ เซิร์ฟเวอร์ที่คุณลงทะเบียนผ่านอาจมีนโยบายที่แตกต่างกัน\n\nหากคุณไม่เห็นด้วยกับนโยบายสำหรับ %s คุณสามารถย้อนกลับและเลือกเซิร์ฟเวอร์อื่น</string>
 	<string name="i_agree">ฉันเห็นด้วย</string>
 	<string name="empty_list">รายการนี้ว่างเปล่า</string>
 	<string name="instance_signup_closed">เซิร์ฟเวอร์นี้ไม่เปิดรับการลงทะเบียนใหม่</string>
@@ -313,7 +311,6 @@
 	<string name="profile_setup_subtitle">คุณสามารถทำสิ่งนี้ให้เสร็จสมบูรณ์ได้ในภายหลังเสมอในแท็บโปรไฟล์</string>
 	<string name="follow_all">ติดตามทั้งหมด</string>
 	<string name="server_rules_disagree">ไม่เห็นด้วย</string>
-	<string name="privacy_policy_explanation">ยาวไป ไม่อ่าน: เราไม่เก็บรวบรวมหรือประมวลผลสิ่งใด</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">ไม่เห็นด้วยกับ %s</string>
 	<string name="profile_bio">ชีวประวัติ</string>

@@ -217,11 +217,9 @@
 	<string name="settings_gif">Přehrávat animované avatary a emoji</string>
 	<string name="settings_custom_tabs">Otevírat odkazy v</string>
 	<string name="settings_notifications">Oznámení</string>
-	<string name="settings_contribute">Přispějte do Mastodonu</string>
 	<string name="settings_tos">Podmínky užití</string>
 	<string name="settings_privacy_policy">Zásady ochrany osobních údajů</string>
 	<string name="settings_clear_cache">Vymazat mezipaměť médií</string>
-	<string name="settings_app_version">Mastodon for Android v%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Mezipaměť médií byla vymazána</string>
 	<string name="confirm_log_out">Odhlásit se z %s?</string>
 	<string name="sensitive_content_explain">Autor označil toto médium za citlivé.</string>
@@ -340,7 +338,7 @@
 	<string name="download_update">Stáhnout (%s)</string>
 	<string name="install_update">Instalovat</string>
 	<string name="privacy_policy_title">Vaše soukromí</string>
-	<string name="privacy_policy_subtitle">Přestože aplikace Mastodon neshromažďuje žádná data, server, který se přihlásíte, může mít jiné zásady.\n\nPokud nesouhlasíte se zásadami pro %s, můžete se vrátit a vybrat jiný server.</string>
+	<string name="privacy_policy_subtitle">Přestože aplikace Selli neshromažďuje žádná data, server, který se přihlásíte, může mít jiné zásady.\n\nPokud nesouhlasíte se zásadami pro %s, můžete se vrátit a vybrat jiný server.</string>
 	<string name="i_agree">Souhlasím</string>
 	<string name="empty_list">Tento seznam je prázdný</string>
 	<string name="instance_signup_closed">Tento server nepřijímá nové registrace.</string>
@@ -370,7 +368,6 @@
 	<string name="profile_setup_subtitle">Toto můžete vždy dokončit později v záložce Profil.</string>
 	<string name="follow_all">Sledovat všechny</string>
 	<string name="server_rules_disagree">Nesouhlasit</string>
-	<string name="privacy_policy_explanation">Zkráceně: nic nesbíráme a nezpracováváme.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Nesouhlasit s %s</string>
 	<string name="profile_bio">O vás</string>

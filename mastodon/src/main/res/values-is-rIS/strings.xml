@@ -191,11 +191,9 @@
 	<string name="settings_gif">Spila auðkennismyndir með hreyfingu</string>
 	<string name="settings_custom_tabs">Opna tengla í</string>
 	<string name="settings_notifications">Tilkynningar</string>
-	<string name="settings_contribute">Leggðu Mastodon lið</string>
 	<string name="settings_tos">Þjónustuskilmálar</string>
 	<string name="settings_privacy_policy">Persónuvernd</string>
 	<string name="settings_clear_cache">Hreinsa skyndiminni margmiðlunarefnis</string>
-	<string name="settings_app_version">Mastodon fyrir Android útg.%1$s (%2$d)</string>
 	<string name="media_cache_cleared">Skyndiminni margmiðlunarefnis hreinsað</string>
 	<string name="confirm_log_out">Skrá út úr %s?</string>
 	<string name="sensitive_content_explain">Höfundur merkti þessi gögn sem viðkvæm.</string>
@@ -302,7 +300,7 @@
 	<string name="download_update">Sækja (%s)</string>
 	<string name="install_update">Setja upp</string>
 	<string name="privacy_policy_title">Friðhelgi þín</string>
-	<string name="privacy_policy_subtitle">Þó svo að Mastodon-forritið safni engum gögnum, þá getur netþjónninn sem þú skráir þig á haft aðra stefnu varðandi þetta.\n\nEf þú samþykkir ekki stefnuna hjá %s, geturðu farið til baka og valið annan netþjón.</string>
+	<string name="privacy_policy_subtitle">Þó svo að Selli-forritið safni engum gögnum, þá getur netþjónninn sem þú skráir þig á haft aðra stefnu varðandi þetta.\n\nEf þú samþykkir ekki stefnuna hjá %s, geturðu farið til baka og valið annan netþjón.</string>
 	<string name="i_agree">Ég samþykki</string>
 	<string name="empty_list">Þessi listi er tómur</string>
 	<string name="instance_signup_closed">Þessi netþjónn tekur ekki við nýjum skráningum.</string>
@@ -332,7 +330,6 @@
 	<string name="profile_setup_subtitle">Þú getur alltaf klárað þetta síðar á notendasniðaflipanum.</string>
 	<string name="follow_all">Fylgjast með öllum</string>
 	<string name="server_rules_disagree">Ósammála</string>
-	<string name="privacy_policy_explanation">Athugaðu: Við söfnum ekki eða vinnum með neinar upplýsingar.</string>
 	<!-- %s is server domain -->
 	<string name="server_policy_disagree">Ósammála %s</string>
 	<string name="profile_bio">Æviágrip</string>

@@ -11,3 +11,8 @@ local.properties
 *.jks
 *.keystore
 /mastodon/keystore/nightly_keystore.keystore
+
+# Selli: release signing material is kept outside the repository
+*.p12
+*.pfx
+*.pk8

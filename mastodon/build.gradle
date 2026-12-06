@@ -11,9 +11,9 @@ java {
 android {
 	compileSdk 33
 	defaultConfig {
-		manifestPlaceholders = [oAuthScheme:"moshidon-android-auth"]
-		archivesBaseName = "moshidon"
-		applicationId "org.joinmastodon.android.moshinda"
+		manifestPlaceholders = [oAuthScheme:"selli-android-auth"]
+		archivesBaseName = "selli"
+		applicationId "pl.rycerz.selli"
 		minSdk 23
 		targetSdk 34
 		versionCode 110
@@ -44,7 +44,7 @@ android {
 			debuggable true
 			versionNameSuffix '-debug'
 			applicationIdSuffix '.debug'
-			manifestPlaceholders = [oAuthScheme:"moshidon-android-debug-auth"]
+			manifestPlaceholders = [oAuthScheme:"selli-android-debug-auth"]
 		}
 	}
 	compileOptions {

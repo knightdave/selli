@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mo_app_name" translatable="false">Moshidon</string>
+    <string name="mo_app_name" translatable="false">Selli</string>
     <string name="mo_color_palette_nord">Nord</string>
-    <string name="mo_app_username" translatable="false">\@moshidon</string>
+    <string name="mo_app_username" translatable="false">\@selli</string>
     <string name="mo_disable_dividers">Beitrags-Trennlinien deaktivieren</string>
     <string name="mo_relocate_publish_button">Veröffentlichen-Schaltfläche verschieben</string>
     <string name="mo_hide_compose_button_while_scrolling_setting">Veröffentlichen Schaltfläche beim scrollen ausblenden</string>
-    <string name="mo_welcome_text">Moshidon sagt Hi! Gib den Domain-Namen deiner Heimat-Instanz unten ein.</string>
+    <string name="mo_welcome_text">Selli sagt Hi! Gib den Domain-Namen deiner Heimat-Instanz unten ein.</string>
     <!--    Setting this as non-translatable as it simply doesnt change with language-->
-    <string name="mo_settings_app_version" translatable="false">Moshidon v%1$s (%2$d)</string>
+    <string name="mo_settings_app_version" translatable="false">Selli v%1$s (%2$d)</string>
     <string name="mo_personal_note">Notiz zu diesem Profil hinzufügen</string>
     <string name="mo_personal_note_confirm">Änderungen der Notiz bestätigen</string>
     <string name="mo_personal_note_update_failed">Speichern der Notiz ist fehlgeschlagen</string>

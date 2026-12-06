@@ -21,7 +21,10 @@ public abstract class GithubSelfUpdater{
 	}
 
 	public static boolean needSelfUpdating(){
-		return BuildConfig.BUILD_TYPE.equals("githubRelease") || BuildConfig.BUILD_TYPE.equals("debug") || BuildConfig.BUILD_TYPE.equals("nightly");
+		// Selli is updated only through Obtainium from the GitHub Releases of
+		// knightdave/selli. The inherited self-updater implementations, which
+		// downloaded upstream Moshidon APKs, are not part of any Selli build type.
+		return false;
 	}
 
 	public abstract void checkForUpdates();

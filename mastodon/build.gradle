@@ -29,53 +29,12 @@ android {
 		includeInBundle = false
 	}
 
-	signingConfigs {
-		nightly{
-			storeFile = file("keystore/nightly_keystore.jks")
-			storePassword System.getenv("SIGNING_STORE_PASSWORD")
-			if (storePassword == null) {
-				Properties properties = new Properties()
-				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-				storePassword = properties.getProperty('SIGNING_STORE_PASSWORD')
-			}
-			keyAlias System.getenv("SIGNING_KEY_ALIAS")
-			if (keyAlias == null) {
-				Properties properties = new Properties()
-				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-				keyAlias = properties.getProperty('SIGNING_KEY_ALIAS')
-			}
-			keyPassword System.getenv("SIGNING_KEY_PASSWORD")
-			if (keyPassword == null) {
-				Properties properties = new Properties()
-				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-				keyPassword = properties.getProperty('SIGNING_KEY_PASSWORD')
-			}
-		}
-
-//		release{
-//			storeFile = file("keystore/release_keystore.jks")
-//			storePassword System.getenv("RELEASE_SIGNING_STORE_PASSWORD")
-//			if (storePassword == null) {
-//				Properties properties = new Properties()
-//				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-//				storePassword = properties.getProperty('RELEASE_SIGNING_STORE_PASSWORD')
-//			}
-//			keyAlias System.getenv("RELEASE_SIGNING_KEY_ALIAS")
-//			if (keyAlias == null) {
-//				Properties properties = new Properties()
-//				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-//				keyAlias = properties.getProperty('RELEASE_SIGNING_KEY_ALIAS')
-//			}
-//			keyPassword System.getenv("RELEASE_SIGNING_KEY_PASSWORD")
-//			if (keyPassword == null) {
-//				Properties properties = new Properties()
-//				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-//				keyPassword = properties.getProperty('RELEASE_SIGNING_KEY_PASSWORD')
-//			}
-//		}
-	}
-
 	buildTypes {
+		// Selli: release is the only distributed build type. The APK is published
+		// on GitHub Releases of knightdave/selli for Obtainium and is signed outside
+		// Gradle with the dedicated Selli key (see RELEASING.md). Upstream's
+		// githubRelease, playRelease, fdroidRelease and nightly build types, together
+		// with their in-app updaters and upstream signing configs, are removed.
 		release {
 			minifyEnabled true
 			shrinkResources true
@@ -87,39 +46,6 @@ android {
 			applicationIdSuffix '.debug'
 			manifestPlaceholders = [oAuthScheme:"moshidon-android-debug-auth"]
 		}
-		githubRelease{
-			initWith release
-		}
-		nightly{
-			if(System.getenv("CURRENT_DATE") != null){
-				versionNameSuffix '-nightly+@' + System.getenv("CURRENT_DATE")
-			} else {
-				Properties properties = new Properties()
-				properties.load(project.rootProject.file('local.properties').newDataInputStream())
-				versionNameSuffix '-nightly+@' + properties.getProperty('CURRENT_DATE')
-			}
-			applicationIdSuffix '.nightly'
-
-			signingConfig signingConfigs.nightly
-			manifestPlaceholders = [oAuthScheme:"moshidon-android-nightly-auth"]
-		}
-		playRelease{
-			initWith release
-			minifyEnabled true
-			shrinkResources true
-			versionNameSuffix '-play'
-		}
-		githubRelease {
-			initWith release
-			versionNameSuffix '-github'
-		}
-		fdroidRelease {
-			initWith release
-			vcsInfo.include true
-			// The F-droid build system doesn't like this at all for some reason.
-//			versionNameSuffix '-fdroid'
-//			signingConfig signingConfigs.release
-		}
 	}
 	compileOptions {
 		sourceCompatibility JavaVersion.VERSION_17
@@ -127,9 +53,6 @@ android {
 		coreLibraryDesugaringEnabled true
 	}
 	sourceSets{
-		githubRelease{
-			setRoot "src/github"
-		}
 		debug {
 			setRoot "src/debug"
 		}

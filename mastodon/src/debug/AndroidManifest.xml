@@ -3,23 +3,12 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	package="org.joinmastodon.android">
 
-	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-
-
+	<!-- Selli: the inherited in-app GitHub updater (its REQUEST_INSTALL_PACKAGES
+	     permission and self_update_provider) is removed; Selli is updated through
+	     Obtainium only. -->
 	<application
 		tools:replace="android:label"
 		android:label="@string/mo_app_name_debug">
-		<!--		<receiver android:name=".updater.GithubSelfUpdaterImpl$InstallerStatusReceiver" android:exported="false"/>-->
-		<!--		<receiver android:name=".updater.GithubSelfUpdaterImpl$AfterUpdateRestartReceiver" android:exported="true" android:enabled="false">-->
-		<!--			<intent-filter>-->
-		<!--				<action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>-->
-		<!--			</intent-filter>-->
-		<!--		</receiver>-->
-		<provider
-			android:authorities="${applicationId}.self_update_provider"
-			android:name=".updater.SelfUpdateContentProvider"
-			android:grantUriPermissions="true"
-			android:exported="false"/>
 	</application>
 
 </manifest>

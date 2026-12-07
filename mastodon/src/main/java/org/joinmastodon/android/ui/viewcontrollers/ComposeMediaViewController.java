@@ -35,6 +35,7 @@ import androidx.annotation.StringRes;
 import org.joinmastodon.android.MastodonApp;
 import org.joinmastodon.android.R;
 import org.joinmastodon.android.api.MastodonAPIController;
+import org.joinmastodon.android.api.MastodonErrorResponse;
 import org.joinmastodon.android.api.ProgressListener;
 import org.joinmastodon.android.api.requests.statuses.CreateStatus;
 import org.joinmastodon.android.api.requests.statuses.GetAttachmentByID;
@@ -371,6 +372,11 @@ public class ComposeMediaViewController{
 						attachment.uploadRequest=null;
 						attachment.state=AttachmentUploadState.ERROR;
 						attachment.titleView.setText(R.string.upload_failed);
+						// Say why: the server's message, its HTTP status or the connection error. Retrying shows it again.
+						String reason=getUploadErrorText(error);
+						Log.w(TAG, "Upload failed: "+reason, error instanceof MastodonErrorResponse er ? er.underlyingException : null);
+						if(fragment.getActivity()!=null)
+							Toast.makeText(fragment.getActivity(), reason, Toast.LENGTH_LONG).show();
 //						if(error instanceof MastodonErrorResponse er){
 //							if(er.underlyingException instanceof SocketException || er.underlyingException instanceof UnknownHostException || er.underlyingException instanceof InterruptedIOException)
 //								attachment.uploadStateText.setText(R.string.upload_error_connection_lost);
@@ -393,6 +399,27 @@ public class ComposeMediaViewController{
 					}
 				})
 				.exec(fragment.getAccountID());
+	}
+
+	/**
+	 * @return why an upload failed, for the user: the server's error message, with the HTTP status when there is one,
+	 * or the connection error
+	 */
+	static String getUploadErrorText(ErrorResponse error){
+		if(!(error instanceof MastodonErrorResponse er))
+			return String.valueOf(error);
+		String message=er.error==null ? "" : er.error.trim();
+		if(message.isEmpty() && er.underlyingException!=null)
+			message=er.underlyingException.getClass().getSimpleName();
+		if(er.httpStatus<=0)
+			return message;
+		String status="HTTP "+er.httpStatus;
+		// Errors without a JSON body arrive as "<status> <reason phrase>", and HTTP/2 has no reason phrase.
+		if(message.isEmpty() || message.equals(String.valueOf(er.httpStatus)))
+			return status;
+		if(message.startsWith(er.httpStatus+" "))
+			return status+" "+message.substring(String.valueOf(er.httpStatus).length()+1);
+		return message+" ("+status+")";
 	}
 
 	private void onRemoveMediaAttachmentClick(View v){

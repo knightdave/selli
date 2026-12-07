@@ -17,19 +17,24 @@ import android.text.TextUtils;
 import org.joinmastodon.android.MastodonApp;
 import org.joinmastodon.android.ui.utils.UiUtils;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
 import androidx.annotation.NonNull;
 import okhttp3.MediaType;
-import okio.BufferedSink;
 import okio.Okio;
 import okio.Source;
 
 public class ResizedImageRequestBody extends CountingRequestBody{
-	private File tempFile;
+	/**
+	 * The resized image, or null to send the original. Kept in memory rather than in a temporary file: OkHttp writes the
+	 * body again when it retries a request, for example after a stale connection or a reset stream, so every write
+	 * must find it.
+	 */
+	private byte[] resizedImage;
 	private Uri uri;
 	private String contentType;
 	private int maxSize;
@@ -130,16 +135,15 @@ public class ResizedImageRequestBody extends CountingRequestBody{
 			}
 
 			boolean isPNG="image/png".equals(contentType);
-			tempFile=File.createTempFile("mastodon_tmp_resized", null);
-			try(FileOutputStream out=new FileOutputStream(tempFile)){
-				if(isPNG){
-					bitmap.compress(Bitmap.CompressFormat.PNG, 0, out);
-				}else{
-					bitmap.compress(Bitmap.CompressFormat.JPEG, 97, out);
-					contentType="image/jpeg";
-				}
+			ByteArrayOutputStream out=new ByteArrayOutputStream();
+			if(isPNG){
+				bitmap.compress(Bitmap.CompressFormat.PNG, 0, out);
+			}else{
+				bitmap.compress(Bitmap.CompressFormat.JPEG, 97, out);
+				contentType="image/jpeg";
 			}
-			length=tempFile.length();
+			resizedImage=out.toByteArray();
+			length=resizedImage.length;
 		}else{
 			if("file".equals(uri.getScheme())){
 				length=new File(uri.getPath()).length();
@@ -154,27 +158,16 @@ public class ResizedImageRequestBody extends CountingRequestBody{
 
 	@Override
 	protected Source openSource() throws IOException{
-		if(tempFile==null){
+		if(resizedImage==null){
 			return Okio.source(MastodonApp.context.getContentResolver().openInputStream(uri));
 		}else{
-			return Okio.source(tempFile);
+			return Okio.source(new ByteArrayInputStream(resizedImage));
 		}
 	}
 
 	@Override
 	public MediaType contentType(){
 		return MediaType.get(contentType);
-	}
-
-	@Override
-	public void writeTo(BufferedSink sink) throws IOException{
-		try{
-			super.writeTo(sink);
-		}finally{
-			if(tempFile!=null){
-				tempFile.delete();
-			}
-		}
 	}
 
 	protected int[] getTargetSize(int srcWidth, int srcHeight){

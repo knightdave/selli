@@ -226,7 +226,8 @@ public class MastodonAPIController{
 								}catch(JsonIOException|JsonSyntaxException x){
 									req.onError(response.code()+" "+response.message(), response.code(), x);
 								}catch(Exception x){
-									req.onError("Error parsing an API error", response.code(), x);
+									// JSON without an "error" string, such as Phoenix's {"errors":{"detail":...}}: report the status.
+									req.onError(response.code()+" "+response.message(), response.code(), x);
 								}
 							}
 						}catch(Exception x){

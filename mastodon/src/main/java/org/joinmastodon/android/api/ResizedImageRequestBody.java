@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.OpenableColumns;
 import android.text.TextUtils;
+import android.util.Log;
 
 import org.joinmastodon.android.MastodonApp;
 import org.joinmastodon.android.ui.utils.UiUtils;
@@ -134,6 +135,7 @@ public class ResizedImageRequestBody extends CountingRequestBody{
 				}
 			}
 
+			removeGainmap(bitmap);
 			boolean isPNG="image/png".equals(contentType);
 			ByteArrayOutputStream out=new ByteArrayOutputStream();
 			if(isPNG){
@@ -168,6 +170,24 @@ public class ResizedImageRequestBody extends CountingRequestBody{
 	@Override
 	public MediaType contentType(){
 		return MediaType.get(contentType);
+	}
+
+	/**
+	 * Android 14 and later attach the gain map of an Ultra HDR photo to the decoded bitmap, and compress() then writes
+	 * a new Ultra HDR JPEG. ImageMagick 7 with Ultra HDR support cannot rewrite that file, so servers that process
+	 * uploads with it, such as Pleroma's Mogrify filter, refuse the upload. The resized image is sent as a plain JPEG
+	 * of the standard dynamic range picture instead.
+	 */
+	private static void removeGainmap(Bitmap bitmap){
+		if(Build.VERSION.SDK_INT<34)
+			return;
+		try{
+			// Reflection because the app compiles against API 33.
+			if((Boolean) Bitmap.class.getMethod("hasGainmap").invoke(bitmap))
+				Bitmap.class.getMethod("setGainmap", Class.forName("android.graphics.Gainmap")).invoke(bitmap, (Object) null);
+		}catch(ReflectiveOperationException x){
+			Log.w("ResizedImageRequestBody", "Could not remove the gain map", x);
+		}
 	}
 
 	protected int[] getTargetSize(int srcWidth, int srcHeight){
